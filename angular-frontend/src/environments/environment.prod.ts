@@ -17,7 +17,7 @@ export const environment = {
   lmsApiUrl: runtimeEnv.lmsApiUrl || '/api/v1',
   backendApiUrl: runtimeEnv.backendApiUrl || '',
   supabase: {
-    url: runtimeEnv.supabaseUrl || 'https://lsktpfsocvdujkzkzudh.supabase.co',
-    anonKey: runtimeEnv.supabaseAnonKey || 'sb_publishable_WX2_VEXPheZqHHen5u3kBQ_rOz3ZFo5'
+    url: runtimeEnv.supabaseUrl || 'https://wjpiowwyfxullbilkfgc.supabase.co',
+    anonKey: runtimeEnv.supabaseAnonKey || 'sb_publishable_20NdNdt-Eh3kGuDGm6PBYQ_JIwOlcHz'
   }
 };

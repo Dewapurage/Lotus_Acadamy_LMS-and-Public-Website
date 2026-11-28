@@ -93,8 +93,15 @@ async function runSuite() {
   try {
     const sbKey = (process.env.SUPABASE_SECRET_KEY || '').trim();
     if (!sbKey) throw new Error('SUPABASE_SECRET_KEY missing in env');
+    const supaHost = (() => {
+      try {
+        return new URL(process.env.SUPABASE_URL || '').hostname || 'wjpiowwyfxullbilkfgc.supabase.co';
+      } catch {
+        return 'wjpiowwyfxullbilkfgc.supabase.co';
+      }
+    })();
     const spRes = await httpsRequest({
-      hostname: 'lsktpfsocvdujkzkzudh.supabase.co',
+      hostname: supaHost,
       port: 443,
       path: '/rest/v1/',
       method: 'GET',

@@ -56,11 +56,11 @@ The system decomposes all 20 Lotus Academy LMS functional modules across 4 domai
 
 ## 3. Supabase Credentials & Configuration
 
-- **Supabase URL**: `https://lsktpfsocvdujkzkzudh.supabase.co`
-- **JWKS URL**: `https://lsktpfsocvdujkzkzudh.supabase.co/auth/v1/.well-known/jwks.json`
+- **Supabase URL**: `https://wjpiowwyfxullbilkfgc.supabase.co`
+- **JWKS URL**: `https://wjpiowwyfxullbilkfgc.supabase.co/auth/v1/.well-known/jwks.json`
 - **AWS Region**: `ap-south-1` (Mumbai)
 - **Supabase Pooler Host**: `aws-0-ap-south-1.pooler.supabase.com`
-- **Database Username**: `postgres.lsktpfsocvdujkzkzudh`
+- **Database Username**: `postgres.wjpiowwyfxullbilkfgc`
 - **Session Pooler URL (Port 5432)**: `jdbc:postgresql://aws-0-ap-south-1.pooler.supabase.com:5432/postgres?sslmode=require`
 - **Database Script**: [supabase/schema.sql](../supabase/schema.sql) | [database/lotus_academy_postgres.sql](../database/lotus_academy_postgres.sql)
 - **Architecture Decisions**:

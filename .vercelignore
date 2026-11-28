@@ -1,0 +1,20 @@
+# Dependencies & build caches (installed/built fresh on Vercel)
+node_modules
+angular-frontend/node_modules
+angular-frontend/dist
+angular-frontend/.angular
+
+# Never upload local secrets or locally generated localhost env.js
+.env
+.env.*
+angular-frontend/public/env.js
+
+# Local/Java microservices & test artifacts
+backend
+tests
+data/db.test.json
+database
+supabase
+*.log
+*.tmp
+*.bak

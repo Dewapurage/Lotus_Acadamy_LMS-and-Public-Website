@@ -75,9 +75,9 @@ const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCT
 const FRONTEND_URL = process.env.FRONTEND_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:4200');
 const SUPABASE_HOST = (() => {
   try {
-    return new URL(process.env.SUPABASE_URL || 'https://lsktpfsocvdujkzkzudh.supabase.co').hostname;
+    return new URL(process.env.SUPABASE_URL || 'https://wjpiowwyfxullbilkfgc.supabase.co').hostname;
   } catch {
-    return 'lsktpfsocvdujkzkzudh.supabase.co';
+    return 'wjpiowwyfxullbilkfgc.supabase.co';
   }
 })();
 const SUPABASE_API_KEY = (process.env.SUPABASE_SECRET_KEY || '').trim();
@@ -1027,6 +1027,24 @@ export function calculateLetterGrade(score: number): 'A' | 'B' | 'C' | 'F' {
 export const app = express();
 app.use(express.json({ limit: '25mb' }));
 
+let serverlessBootstrapPromise: Promise<void> | null = null;
+app.use(async (_req, _res, next) => {
+  if (IS_SERVERLESS && isPostgresEnabled() && !memoryDbCache) {
+    if (!serverlessBootstrapPromise) {
+      serverlessBootstrapPromise = bootstrapPostgresPersistence().catch((err) => {
+        serverlessBootstrapPromise = null;
+        throw err;
+      });
+    }
+    try {
+      await serverlessBootstrapPromise;
+    } catch (err) {
+      console.error('[Serverless Postgres] Failed to hydrate database cache:', err);
+    }
+  }
+  next();
+});
+
 // Return JSON errors for malformed JSON or oversized payloads instead of Express HTML error pages
 app.use((err: any, _req: Request, res: Response, next: express.NextFunction) => {
   if (err?.type === 'entity.too.large' || err?.status === 413) {
@@ -1503,6 +1521,9 @@ app.get('/api/courses/:id/thumbnail', (req: Request, res: Response) => {
   const diskPath = path.join(COURSE_IMAGES_DIR, `${id}.png`);
   if (fs.existsSync(diskPath)) {
     return res.sendFile(diskPath);
+  }
+  if (course && IS_SERVERLESS) {
+    return res.redirect(302, `/assets/images/courses/${encodeURIComponent(id)}.png`);
   }
 
   return res.status(404).json({ error: 'Course thumbnail not found in database.' });

@@ -4,9 +4,9 @@ require('dotenv').config();
 
 const SUPABASE_HOST = (() => {
   try {
-    return new URL(process.env.SUPABASE_URL || '').hostname || 'lsktpfsocvdujkzkzudh.supabase.co';
+    return new URL(process.env.SUPABASE_URL || '').hostname || 'wjpiowwyfxullbilkfgc.supabase.co';
   } catch {
-    return 'lsktpfsocvdujkzkzudh.supabase.co';
+    return 'wjpiowwyfxullbilkfgc.supabase.co';
   }
 })();
 const SERVICE_KEY = (process.env.SUPABASE_SECRET_KEY || '').trim();
