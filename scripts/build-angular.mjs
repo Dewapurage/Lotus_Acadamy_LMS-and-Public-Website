@@ -14,7 +14,7 @@ const ngBin = path.join(frontendDir, 'node_modules', '@angular', 'cli', 'bin', '
 // Install it here if missing.
 if (!fs.existsSync(ngBin)) {
   console.log('[build-angular] @angular/cli not found — running npm install in angular-frontend/');
-  execSync('npm install', { cwd: frontendDir, stdio: 'inherit' });
+  execSync('npm install --include=dev', { cwd: frontendDir, stdio: 'inherit' });
 }
 
 execFileSync(process.execPath, [ngBin, 'build', '--project=angular-frontend'], {

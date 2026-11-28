@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm install && cd angular-frontend && npm install",
+  "installCommand": "npm install && cd angular-frontend && npm install --include=dev",
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "angular-frontend/dist/angular-frontend/browser",
   "functions": {
