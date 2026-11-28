@@ -1,4 +1,4 @@
-import { User, StudentProfile, TeacherProfile } from '../types/auth';
+import { User, StudentProfile, TeacherProfile } from '../types/auth.js';
 import { 
   Language, 
   Lecturer,
@@ -12,8 +12,8 @@ import {
   AttendanceRecord, 
   Certificate, 
   Announcement 
-} from '../types/academic';
-import { PageBlock, SiteSettings, GalleryItem, AuditLogItem } from '../types/cms';
+} from '../types/academic.js';
+import { PageBlock, SiteSettings, GalleryItem, AuditLogItem } from '../types/cms.js';
 
 export const INITIAL_USERS: User[] = [
   // BOSEWANA FOUNDATION FACULTY DIRECTORY ACCOUNTS

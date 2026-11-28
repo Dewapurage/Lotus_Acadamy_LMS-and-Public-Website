@@ -17,9 +17,9 @@ import type {
   BatchMaterial,
   EmailDispatchLog,
   StudentLessonProgress,
-} from './types/academic';
-import type { PageBlock, SiteSettings, GalleryItem, AuditLogItem } from './types/cms';
-import type { User, StudentProfile } from './types/auth';
+} from './types/academic.js';
+import type { PageBlock, SiteSettings, GalleryItem, AuditLogItem } from './types/cms.js';
+import type { User, StudentProfile } from './types/auth.js';
 
 export interface PersistedState {
   users: User[];

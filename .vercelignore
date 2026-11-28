@@ -3,16 +3,19 @@ node_modules
 angular-frontend/node_modules
 angular-frontend/dist
 angular-frontend/.angular
+.vercel
 
-# Never upload local secrets or locally generated localhost env.js
+# Never upload local secrets, local JSON DBs, or localhost env.js
 .env
 .env.*
 angular-frontend/public/env.js
+data/db.json
+data/db.test.json
+data/*.cfg
 
 # Local/Java microservices & test artifacts
 backend
 tests
-data/db.test.json
 database
 supabase
 *.log

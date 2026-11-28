@@ -19,3 +19,4 @@ Daily Diary book/
 *.log
 .env*
 !.env.example
+.vercel/

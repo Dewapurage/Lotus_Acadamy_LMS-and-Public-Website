@@ -26,7 +26,7 @@ import {
   INITIAL_GALLERY,
   INITIAL_AUDIT_LOGS,
   INITIAL_TEACHERS
-} from './data/initialData';
+} from './data/initialData.js';
 import {
   Language,
   Lecturer,
@@ -44,9 +44,9 @@ import {
   AttendanceRecord,
   Certificate,
   Announcement
-} from './types/academic';
-import { PageBlock, SiteSettings, GalleryItem, AuditLogItem } from './types/cms';
-import { User, StudentProfile } from './types/auth';
+} from './types/academic.js';
+import { PageBlock, SiteSettings, GalleryItem, AuditLogItem } from './types/cms.js';
+import { User, StudentProfile } from './types/auth.js';
 import {
   isTestEnvironment,
   isPostgresEnabled,
@@ -61,8 +61,8 @@ import {
   upsertSubmissionPg,
   getSubmissionDocumentPg,
   getTeacherAvatarPg,
-} from './pgDb';
-import type { StudentLessonProgress } from './types/academic';
+} from './pgDb.js';
+import type { StudentLessonProgress } from './types/academic.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -5119,8 +5119,8 @@ async function bootstrapPostgresPersistence(): Promise<void> {
       memoryDbCache = hydrated;
       if (!IS_SERVERLESS) {
         fs.writeFileSync(DB_FILE, JSON.stringify(hydrated, null, 2), 'utf-8');
+        await queuePostgresSync(hydrated);
       }
-      await queuePostgresSync(hydrated);
       console.log(`Loaded Lotus Academy state from PostgreSQL (${hydrated.courses.length} courses, ${hydrated.users.length} users).`);
     } else {
       const seeded = initDb();
