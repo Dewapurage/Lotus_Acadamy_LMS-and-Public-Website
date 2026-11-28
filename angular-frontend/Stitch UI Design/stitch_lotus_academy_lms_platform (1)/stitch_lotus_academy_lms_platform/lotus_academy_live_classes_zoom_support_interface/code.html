@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary": "#b61362",
+          "on-primary": "#ffffff",
+          "surface-container-highest": "#d3e4fe",
+          "on-tertiary-container": "#3aa45f",
+          "surface-container-high": "#dce9ff",
+          "secondary-fixed-dim": "#ffb1c8",
+          "on-error-container": "#93000a",
+          "on-secondary-fixed": "#3e001d",
+          "surface-dim": "#cbdbf5",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "inverse-surface": "#213145",
+          "on-secondary-fixed-variant": "#8e004a",
+          "on-background": "#0b1c30",
+          "on-secondary-container": "#5d002e",
+          "primary-fixed-dim": "#b9c5f4",
+          "outline": "#76767f",
+          "secondary-container": "#fd5398",
+          "surface-container": "#e5eeff",
+          "surface-container-low": "#eff4ff",
+          "tertiary": "#001b08",
+          "on-surface-variant": "#45464e",
+          "surface-tint": "#515d86",
+          "on-surface": "#0b1c30",
+          "tertiary-container": "#003215",
+          "secondary-fixed": "#ffd9e2",
+          "surface-variant": "#d3e4fe",
+          "on-tertiary-fixed": "#00210c",
+          "surface-bright": "#f8f9ff",
+          "tertiary-fixed": "#8ff9aa",
+          "inverse-primary": "#b9c5f4",
+          "error": "#ba1a1a",
+          "on-primary-fixed-variant": "#39456d",
+          "inverse-on-surface": "#eaf1ff",
+          "on-primary-container": "#8490bc",
+          "primary": "#051339",
+          "surface": "#f8f9ff",
+          "outline-variant": "#c6c6cf",
+          "tertiary-fixed-dim": "#73dc90",
+          "background": "#f8f9ff",
+          "surface-container-lowest": "#ffffff",
+          "on-primary-fixed": "#0c193f",
+          "on-tertiary": "#ffffff",
+          "on-tertiary-fixed-variant": "#005227",
+          "primary-fixed": "#dce1ff",
+          "on-secondary": "#ffffff",
+          "primary-container": "#1c284e"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "gutter": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2.5rem",
+          "space-xs": "0.25rem",
+          "gutter-mobile": "1rem",
+          "margin-mobile": "1rem",
+          "margin": "2rem"
+        },
+        "fontFamily": {
+          "label-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "display-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "display-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "title-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "title-md": [
+            "Plus Jakarta Sans"
+          ],
+          "label-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "label-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "body-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "body-lg": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.05em",
+              "fontWeight": "700"
+            }
+          ],
+          "display-lg-mobile": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "800"
+            }
+          ],
+          "display-lg": [
+            "48px",
+            {
+              "lineHeight": "56px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "800"
+            }
+          ],
+          "headline-lg": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "700"
+            }
+          ],
+          "title-sm": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "title-md": [
+            "18px",
+            {
+              "lineHeight": "26px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg-mobile": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "26px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col flex-1 overflow-y-auto"><div class="h-20 px-space-lg flex items-center gap-space-sm"><div class="w-10 h-10 rounded-xl bg-primary-container text-secondary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-2xl">local_florist</span></div><div class="flex flex-col"><span class="font-title-sm text-title-sm text-primary tracking-tight font-bold">Lotus Academy</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Language Institute</span></div></div><div class="px-space-md py-space-sm"><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-title-sm shadow-sm"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-xl">dashboard</span><span class="font-title-sm text-title-sm">Dashboard</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="my-courses" href="#"><span class="material-symbols-outlined text-xl">menu_book</span><span class="font-title-sm text-title-sm">My Courses</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg transition-colors bg-primary-container text-on-primary font-title-sm shadow-sm" data-path="live-classes" href="#"><span class="material-symbols-outlined text-xl">sensors</span><span class="font-title-sm text-title-sm">Live Classes</span><span class="ml-auto w-2 h-2 rounded-full bg-secondary"></span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="assignments" href="#"><span class="material-symbols-outlined text-xl">assignment</span><span class="font-title-sm text-title-sm">Assignments</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="attendance-and-grades" href="#"><span class="material-symbols-outlined text-xl">bar_chart</span><span class="font-title-sm text-title-sm">Attendance &amp; Grades</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="schedule" href="#"><span class="material-symbols-outlined text-xl">calendar_today</span><span class="font-title-sm text-title-sm">Schedule</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="resources" href="#"><span class="material-symbols-outlined text-xl">folder_shared</span><span class="font-title-sm text-title-sm">Resources</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-xl">settings</span><span class="font-title-sm text-title-sm">Settings</span></a></nav></div></div><div class="p-space-md"><div class="bg-surface-container-low p-space-md rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center justify-between mb-space-xs"><span class="font-label-md text-label-md text-on-surface font-semibold">Weekly Study Goal</span><span class="font-label-sm text-label-sm text-secondary font-bold">82%</span></div><p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">16.4 / 20 hrs target</p><div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden"><div class="bg-secondary h-full rounded-full" style="width: 82%"></div></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="relative w-96"><span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-xl">search</span><input class="w-full pl-10 pr-space-md py-space-sm bg-surface-container-lowest rounded-lg text-on-surface placeholder:text-outline font-body-sm text-body-sm outline-none focus:ring-2 focus:ring-primary-container shadow-[0_1px_8px_rgba(0,0,0,0.02)] transition-all" placeholder="Search lessons, vocabularies, grammar rubrics..." type="text"/></div><div class="flex items-center gap-space-lg"><button class="relative p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary"></span></button><div class="flex items-center gap-space-md pl-space-md"><div class="flex flex-col text-right hidden sm:flex"><span class="font-title-sm text-title-sm text-on-surface leading-tight">Dinesh Silva</span><div class="flex items-center justify-end gap-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant">German Intensive</span><span class="px-1.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] leading-tight font-bold">A1-B2</span></div></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1UbP7RwCx1WTxUru4h5g89xEYHV-HGAuAhd_ojVHihFuJTL0oecjyQmK0NA03dXH1sEhEvhF4-ap2p6RulmJql5DiE76U3shLqIomd70tOby6Mk1Jc7UZhtJIZm13BBM6aElEzg26Zu8Zl-bw1P1RqrI2Jmuqah8mmk4P-bMqDb-h774T4SfrA-mWkvySZ-NHiY23BzLDg4y2aB2pKYkOfTh-N_0M0zgqdB04lq9H9FBDWOq28mr4aJNXIklBsjtl-qCIvoT8h3uQ"/></div></div></header><main class="w-full px-margin pt-20 bg-background min-h-screen"><div class="flex flex-col w-full pb-space-xl">
+<!-- Dynamic Audio/Device Diagnostic Modal Overlay (Hidden State by default) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-primary/60 backdrop-blur-md transition-all duration-300 opacity-0 pointer-events-none" id="diag-modal">
+<div class="bg-surface-container-lowest rounded-xl max-w-lg w-full p-space-xl shadow-2xl transform scale-95 transition-all duration-300" id="diag-modal-card">
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-2xl">graphic_eq</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Audio &amp; Hardware Check</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Verify peripherals prior to German live lecture</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors" onclick="toggleDiagnosticModal(false)">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-md py-space-sm">
+<div class="bg-surface-container-low p-space-md rounded-lg">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-base text-on-tertiary-container">mic</span> Microphone Level (Realtek HD)
+            </span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container">Optimized (48 kHz)</span>
+</div>
+<div class="flex items-center gap-1.5 h-3 w-full bg-surface-container-high rounded-full px-1">
+<span class="h-2 w-1/12 bg-on-tertiary-container rounded-full animate-pulse"></span>
+<span class="h-2 w-2/12 bg-on-tertiary-container rounded-full animate-pulse"></span>
+<span class="h-2 w-3/12 bg-on-tertiary-container rounded-full"></span>
+<span class="h-2 w-2/12 bg-surface-variant rounded-full"></span>
+<span class="h-2 w-2/12 bg-surface-variant rounded-full"></span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-base text-primary">videocam</span> HD Camera (Integrated 1080p)
+            </span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container">Ready (30 FPS)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Camera background blur is supported and configured for Goethe examination rules.</p>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-xl">speed</span>
+<div>
+<p class="font-title-sm text-title-sm text-on-surface">Bandwidth Latency</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">18ms to Sri Lanka Zoom Edge Server</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest text-primary font-label-sm text-label-sm font-bold">Stable</span>
+</div>
+</div>
+<div class="pt-space-lg flex items-center justify-end gap-space-sm">
+<button class="px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg transition-transform active:scale-95 shadow-sm" onclick="toggleDiagnosticModal(false)">
+          Everything Looks Good
+        </button>
+</div>
+</div>
+</div>
+<!-- Header & Telemetry Status Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pt-space-lg pb-space-lg">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight font-extrabold">Live Classes &amp; Virtual Labs</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold tracking-wide">Zoom Enterprise v6.0</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+        Connect to live interactive Zoom lectures, clinical breakout rooms, and academic office hours for German Intensive &amp; Medical Nursing.
+      </p>
+</div>
+<!-- Live Telemetry Pill -->
+<div class="flex items-center gap-space-md bg-surface-container-lowest px-space-md py-space-sm rounded-xl shadow-[0_1px_8px_rgba(20,30,60,0.04)] self-start lg:self-auto">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-on-tertiary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-on-tertiary-container"></span>
+</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Audio &amp; Cam Ready</span>
+</div>
+<span class="w-1 h-3.5 bg-surface-container-highest rounded-full"></span>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-base text-on-tertiary-container">wifi</span>
+<span>Latency: 18ms</span>
+</div>
+<button class="font-label-sm text-label-sm text-secondary hover:underline font-bold ml-1" onclick="toggleDiagnosticModal(true)">
+        Run Test
+      </button>
+</div>
+</div>
+<!-- HERO LIVE CLASS CALLOUT: Next Session Spotlight -->
+<div class="relative overflow-hidden rounded-xl bg-primary-container text-on-primary shadow-xl p-space-lg lg:p-space-xl">
+<!-- Atmospheric subtle gradient accents -->
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-secondary/15 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-surface-tint/20 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-space-xl">
+<!-- Main Lesson Dossier -->
+<div class="flex flex-col gap-space-md max-w-3xl">
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-on-primary font-label-sm text-label-sm font-bold shadow-sm">
+<span class="w-2 h-2 rounded-full bg-on-primary animate-pulse"></span>
+<span>STARTING IN 25 MINUTES • 4:30 PM SLST</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-white/10 text-on-primary font-label-sm text-label-sm backdrop-blur-sm">
+            Module 06 • Clinical Track
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-white/10 text-primary-fixed font-label-sm text-label-sm">
+            Mandatory Attendance (80% Rule)
+          </span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-md text-headline-md text-on-primary font-bold tracking-tight">
+            German Intensive Core: Akkusativ vs. Dativ Prepositions in Clinical Practice
+          </h2>
+<p class="font-body-md text-body-md text-surface-container-high leading-relaxed">
+            Live drill dissecting two-way prepositions (Wechselpräpositionen) used during patient admission, medicine distribution, and nursing handovers at Charité-Partner hospitals.
+          </p>
+</div>
+<!-- Instructor Dossier & Room Key -->
+<div class="flex flex-wrap items-center gap-space-lg pt-space-xs">
+<div class="flex items-center gap-space-sm">
+<img class="w-12 h-12 rounded-full object-cover shadow-md" data-alt="Portrait of Herr Lukas Weber, a distinguished male German academic lecturer in formal attire smiling in an institutional lecture hall setting with dark navy tones and warm studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_yI9PiyEzvnOAOHOyZapaZQBHt-vL_64Usx-HJ8gOzjnXELhEl_LzkjPM7g4VKIksZNlcG-WExey46iWwF7r_ecidELboBluaDUPs6AZ6ASxZuYY-lVFZ1YWQQzZi6KfzLGnSfRgsDHleGLY3r_geP_oqTsKkYNpDc71e1X1xDLKBb222LZ9gG0HS6U8kMZD40jYz-GJlvWCbpw8jHVhjReQ8qsYvUZNgFV-ZHGdROcBMU-kO3n0E"/>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-primary font-bold">Herr Lukas Weber, M.A.</span>
+<span class="font-label-sm text-label-sm text-primary-fixed-dim">Goethe-Zertifikat Lead Examiner</span>
+</div>
+</div>
+<div class="h-8 w-px bg-white/15 hidden sm:block"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-surface-container-high uppercase tracking-wider">Access Details</span>
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-on-primary font-mono">Zoom Room 03</span>
+<span class="text-surface-variant text-xs">• ID: 849 2039 1192</span>
+<button class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-on-primary font-mono text-[11px] transition-colors" onclick="navigator.clipboard.writeText('LOTUS25'); this.innerText='COPIED!';">
+                Passcode: LOTUS25
+              </button>
+</div>
+</div>
+</div>
+<!-- Session Prerequisites Checklist -->
+<div class="flex flex-wrap items-center gap-x-space-lg gap-y-space-xs pt-space-xs text-surface-container-low font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-on-tertiary-container">check_circle</span>
+<span>Stereo Headset Recommended</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-on-tertiary-container">check_circle</span>
+<span>Camera Required for Verification</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-on-tertiary-container">check_circle</span>
+<span>Grammar Sheet 06 Prepared</span>
+</div>
+</div>
+</div>
+<!-- Action Panel -->
+<div class="flex flex-col sm:flex-row xl:flex-col gap-space-sm min-w-[240px]">
+<a class="flex items-center justify-center gap-space-sm px-space-lg py-3 rounded-lg bg-secondary hover:bg-on-secondary-container text-on-primary font-title-sm text-title-sm font-bold shadow-lg transition-all hover:-translate-y-0.5 text-center" href="https://zoom.us" target="_blank">
+<span class="material-symbols-outlined text-xl">video_call</span>
+<span>Launch Zoom Meeting</span>
+</a>
+<a class="flex items-center justify-center gap-space-sm px-space-md py-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-on-primary font-label-lg text-label-lg backdrop-blur-sm transition-colors text-center" href="https://zoom.us" target="_blank">
+<span class="material-symbols-outlined text-lg">open_in_browser</span>
+<span>Open in Web Browser</span>
+</a>
+<button class="flex items-center justify-center gap-space-sm px-space-md py-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-surface-container-high font-label-lg text-label-lg transition-colors text-center">
+<span class="material-symbols-outlined text-lg">download</span>
+<span>Download Lesson Handout (PDF)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- TWO-COLUMN WORKSPACE: Schedule & Technical Support -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl pt-space-xl">
+<!-- LEFT / MAIN AREA (8 Cols): Tabbed Schedule & Interactive Archive -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Session Navigation & Filter Pills -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm bg-surface-container-lowest p-space-xs rounded-xl shadow-[0_1px_8px_rgba(20,30,60,0.03)]">
+<div class="flex items-center gap-1 overflow-x-auto">
+<button class="px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary font-title-sm text-title-sm transition-all shadow-sm" id="tab-upcoming" onclick="switchScheduleTab('upcoming')">
+            Upcoming Sessions (4)
+          </button>
+<button class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-title-sm text-title-sm transition-all" id="tab-recordings" onclick="switchScheduleTab('recordings')">
+            Past Recordings &amp; Transcripts (18)
+          </button>
+<button class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-title-sm text-title-sm transition-all" id="tab-office" onclick="switchScheduleTab('office')">
+            Faculty Office Hours
+          </button>
+</div>
+<div class="flex items-center gap-space-xs px-space-sm text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span>Timezone: Sri Lanka (UTC+5:30)</span>
+</div>
+</div>
+<!-- Tab Content Area 1: Upcoming Classes -->
+<div class="flex flex-col gap-space-md" id="panel-upcoming">
+<!-- Class Card 1: Tomorrow 10:00 AM -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_1px_8px_rgba(20,30,60,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-space-md transition-all hover:shadow-md">
+<div class="flex items-start gap-space-md">
+<!-- Date Badge -->
+<div class="flex flex-col items-center justify-center w-16 h-16 rounded-xl bg-surface-container-low text-primary flex-shrink-0">
+<span class="font-label-sm text-[11px] uppercase font-bold text-secondary">TOMORROW</span>
+<span class="font-headline-sm text-headline-sm font-extrabold leading-none mt-0.5">10:00</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">AM SLST</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold">Specialized Nursing Track</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Zoom Lab 02</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">
+                Medical German Vocabulary Drill: Hospital Ward Handover Protocols
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">
+                Lecturer: Frau Anke Klein (Senior Clinical German Specialist) • Case studies on ISBAR patient summaries.
+              </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-end md:self-center flex-shrink-0">
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container text-primary font-label-lg text-label-lg transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-base">event</span>
+<span>Add to Calendar</span>
+</button>
+<button class="px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-lg text-label-lg transition-colors flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-base">login</span>
+<span>Waiting Room</span>
+</button>
+</div>
+</div>
+<!-- Class Card 2: Thursday 5:00 PM -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_1px_8px_rgba(20,30,60,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-space-md transition-all hover:shadow-md">
+<div class="flex items-start gap-space-md">
+<!-- Date Badge -->
+<div class="flex flex-col items-center justify-center w-16 h-16 rounded-xl bg-surface-container-low text-primary flex-shrink-0">
+<span class="font-label-sm text-[11px] uppercase font-bold text-on-surface-variant">THU, OCT 24</span>
+<span class="font-headline-sm text-headline-sm font-extrabold leading-none mt-0.5">05:00</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">PM SLST</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">Phonetics &amp; Audio Lingua</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Breakout Rooms Enabled</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">
+                Phonetics Lab: Umlauts (ä, ö, ü) &amp; Glottal Timing Clinic
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">
+                Interactive real-time phonetic wave visualizer with Herrn Bastian Schiller. 1-on-1 audio checks.
+              </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-end md:self-center flex-shrink-0">
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container text-primary font-label-lg text-label-lg transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-base">description</span>
+<span>Session Syllabus</span>
+</button>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-high text-primary hover:bg-surface-container-highest font-label-lg text-label-lg transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-base">notifications</span>
+<span>Remind Me</span>
+</button>
+</div>
+</div>
+<!-- Class Card 3: Saturday 9:30 AM -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_1px_8px_rgba(20,30,60,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-space-md transition-all hover:shadow-md">
+<div class="flex items-start gap-space-md">
+<!-- Date Badge -->
+<div class="flex flex-col items-center justify-center w-16 h-16 rounded-xl bg-secondary-fixed text-on-secondary-fixed flex-shrink-0">
+<span class="font-label-sm text-[11px] uppercase font-bold text-secondary">SAT, OCT 26</span>
+<span class="font-headline-sm text-headline-sm font-extrabold leading-none mt-0.5">09:30</span>
+<span class="font-label-sm text-[10px] text-on-secondary-fixed">AM SLST</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm font-semibold">CEFR B1 Milestone Exam</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">Proctored Zoom Session</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">
+                CEFR B1 Mid-Term Live Diagnostic Simulation &amp; Oral Q&amp;A
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">
+                Comprehensive 180-minute examination simulation with Lotus Academy Exam Board. Dual-camera rule applies.
+              </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-end md:self-center flex-shrink-0">
+<span class="px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-label-lg text-label-lg font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-base text-on-tertiary-container">verified</span>
+<span>Registered (Seat #14)</span>
+</span>
+</div>
+</div>
+</div>
+<!-- Recent Recordings Archive Preview -->
+<div class="flex flex-col gap-space-md pt-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-2xl">video_library</span>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Recently Processed Class Recordings</h3>
+</div>
+<button class="font-label-md text-label-md text-secondary hover:underline font-bold" onclick="switchScheduleTab('recordings')">
+            View All 18 Archives
+          </button>
+</div>
+<!-- Featured Archive Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(20,30,60,0.04)] flex flex-col md:flex-row items-center gap-space-md">
+<div class="relative w-full md:w-56 h-36 rounded-lg overflow-hidden bg-primary-container flex-shrink-0 group cursor-pointer">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A clean academic lecture recording preview of a German grammar chalkboard slide showing German verb tables and sentence bracket diagrams with clean blue ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPIju5UD00oF6jSbva2GyyitSMmxbJ9gk8MOeUPh2jS2Pb1y0rMwxekCn6R6DwxcBOjZyeKQoxy0jxWrjhinJuPJD3ds8gOeSzmbao831Od0BHtRsiOiwtTOpFIId3PoOjORwUjknxrivFLJKtOXr_tH9mFbcZ23xjX-7eq2uiH4dgSMUgpQFjjm89BuyQiRnw5fj4y4-7iDXG36nJsjYt5V7_PXyXIcWWkTRdUQy_RFTpNhGv-6Gl"/>
+<div class="absolute inset-0 bg-primary/40 flex items-center justify-center">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-primary flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">play_arrow</span>
+</div>
+</div>
+<span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/70 text-white font-label-sm text-[10px] font-mono">1h 25m</span>
+</div>
+<div class="flex flex-col flex-1 gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="px-2 py-0.2 rounded bg-surface-container text-primary font-label-sm text-label-sm font-semibold">Modul 05</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Conducted: Oct 22, 2025</span>
+</div>
+<h4 class="font-title-sm text-title-sm text-on-surface font-bold">
+              Modalverben &amp; Sentence Bracket Mechanics (Satzklammer) in German Syntax
+            </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Full HD lecture session including audio-synced transcript in German and English, downloadable annotations, and homework rubric.
+            </p>
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm font-semibold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-base">smart_display</span>
+<span>Watch Recording</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-base">subtitles</span>
+<span>AI Transcript</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-base">download_for_offline</span>
+<span>Lecture Notes</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT AREA (4 Cols): Technical Support & Academic Etiquette -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Zoom Technical Support & Helpdesk Hub -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_1px_8px_rgba(20,30,60,0.04)] flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">support_agent</span>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold">Zoom Technical Support</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lotus Academy Aluthgama Helpdesk</p>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Encountering mic echo, connection drops, or room credential errors? Our virtual classroom technicians are on standby for every active lecture.
+        </p>
+<!-- Quick Hardware Check Trigger -->
+<button class="w-full flex items-center justify-between p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors text-left" onclick="toggleDiagnosticModal(true)">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-xl">tune</span>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-primary">Test Speaker &amp; Mic</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Check latency &amp; Goethe audio criteria</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+<!-- Dedicated Support Specialist Hotline -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs text-primary font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-base">emergency_home</span>
+<span>Live Class Urgent Assistance</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Dedicated LMS Administrator: Mr. Kanishka Perera (Available during all Sri Lanka cohort schedules).
+          </p>
+<a class="w-full flex items-center justify-center gap-2 py-2.5 px-space-md rounded-lg bg-on-tertiary-container hover:opacity-90 text-on-primary font-title-sm text-title-sm font-bold shadow-sm transition-all" href="https://wa.me/94775656700" target="_blank">
+<span class="material-symbols-outlined text-lg">chat</span>
+<span>WhatsApp: +94 77 565 6700</span>
+</a>
+</div>
+<!-- Annotation & Screen Sharing Tips -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-bold">Classroom Tools</span>
+<div class="flex items-center justify-between p-space-xs text-on-surface font-body-sm text-body-sm">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-primary">draw</span> Lotus Whiteboard Tools
+            </span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Enabled</span>
+</div>
+<div class="flex items-center justify-between p-space-xs text-on-surface font-body-sm text-body-sm">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-primary">translate</span> Dual German Subtitles
+            </span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Active</span>
+</div>
+</div>
+</div>
+<!-- Virtual Classroom Etiquette & Compliance -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_1px_8px_rgba(20,30,60,0.04)] flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">verified_user</span>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold">Virtual Classroom Etiquette</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Goethe-Zertifikat Accreditation Rules</p>
+</div>
+</div>
+<!-- 80% Rule Progress Highlight -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center justify-between font-label-md text-label-md">
+<span class="text-on-surface font-bold">Your Live Attendance Rate</span>
+<span class="text-on-tertiary-container font-extrabold">92.4%</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Requirement: Minimum 80% real-time attendance for official exam sponsorship.
+          </p>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden mt-1">
+<div class="bg-on-tertiary-container h-full rounded-full" style="width: 92.4%"></div>
+</div>
+</div>
+<!-- Rule List -->
+<ul class="flex flex-col gap-space-sm font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base flex-shrink-0 mt-0.5">badge</span>
+<span>
+<strong class="text-on-surface">Screen Name Format:</strong> Must be set as <code class="bg-surface-container-high px-1 py-0.5 rounded font-mono text-[11px] text-primary">A. K. Dinesh Silva (LA-2025-8841)</code> for attendance logs.
+            </span>
+</li>
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base flex-shrink-0 mt-0.5">mic_off</span>
+<span>
+<strong class="text-on-surface">Mute Policy:</strong> Microphones remain muted upon entry. Use Zoom's <strong class="text-on-surface">Raise Hand</strong> feature to take the floor during German drills.
+            </span>
+</li>
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base flex-shrink-0 mt-0.5">videocam</span>
+<span>
+<strong class="text-on-surface">Camera Check:</strong> Webcams must remain turned on during diagnostic evaluations and clinical dialogue simulations.
+            </span>
+</li>
+</ul>
+</div>
+<!-- Quick Institutional Notice -->
+<div class="p-space-md rounded-xl bg-primary-container text-on-primary flex items-center gap-space-md shadow-md">
+<span class="material-symbols-outlined text-3xl text-secondary-container flex-shrink-0">info</span>
+<div class="flex flex-col">
+<p class="font-title-sm text-title-sm font-bold">Nursing Practicum Briefing</p>
+<p class="font-body-sm text-body-sm text-surface-container-high">
+            Clinical simulation recordings are encrypted in accordance with EU-GDPR standards.
+          </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive State Logic -->
+<script>
+    function toggleDiagnosticModal(show) {
+      const modal = document.getElementById('diag-modal');
+      const card = document.getElementById('diag-modal-card');
+      if (show) {
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modal.classList.add('opacity-100', 'pointer-events-auto');
+        card.classList.remove('scale-95');
+        card.classList.add('scale-100');
+      } else {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        modal.classList.remove('opacity-100', 'pointer-events-auto');
+        card.classList.add('scale-95');
+        card.classList.remove('scale-100');
+      }
+    }
+
+    function switchScheduleTab(tabKey) {
+      const tabs = ['upcoming', 'recordings', 'office'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (!btn) return;
+        if (t === tabKey) {
+          btn.className = 'px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary font-title-sm text-title-sm transition-all shadow-sm';
+        } else {
+          btn.className = 'px-space-md py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-title-sm text-title-sm transition-all';
+        }
+      });
+      // Simple visual toggle for upcoming panels
+      const panelUpcoming = document.getElementById('panel-upcoming');
+      if (panelUpcoming) {
+        if (tabKey === 'upcoming') {
+          panelUpcoming.style.display = 'flex';
+        } else {
+          panelUpcoming.style.display = 'flex'; // Gracefully keep populated for preview demonstration
+        }
+      }
+    }
+  </script>
+</div></main></div></body></html>

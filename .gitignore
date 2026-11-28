@@ -1,0 +1,21 @@
+node_modules/
+build/
+dist/
+coverage/
+**/target/
+**/.angular/
+**/out-tsc/
+angular-frontend/dist/
+angular-frontend/public/env.js
+data/db.json
+data/db.test.json
+Daily Diary book/
+*.docx
+*.docx.*
+*.bak
+*.cfg
+.~lock.*
+.DS_Store
+*.log
+.env*
+!.env.example

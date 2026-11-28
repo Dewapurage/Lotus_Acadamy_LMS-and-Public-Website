@@ -1,0 +1,46 @@
+server:
+  port: ${PORT:8083}
+
+spring:
+  application:
+    name: academic-operations-service
+  flyway:
+    enabled: false
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/lotus_academy}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: academic_schema
+        format_sql: false
+
+supabase:
+  url: ${SUPABASE_URL:https://lsktpfsocvdujkzkzudh.supabase.co}
+  publishable-key: ${SUPABASE_PUBLISHABLE_KEY:sb_publishable_WX2_VEXPheZqHHen5u3kBQ_rOz3ZFo5}
+  secret-key: ${SUPABASE_SECRET_KEY:}
+  jwks-url: ${SUPABASE_JWKS_URL:https://lsktpfsocvdujkzkzudh.supabase.co/auth/v1/.well-known/jwks.json}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+---
+spring:
+  config:
+    activate:
+      on-profile: h2
+  datasource:
+    url: jdbc:h2:mem:lotus_academic;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;INIT=CREATE SCHEMA IF NOT EXISTS academic_schema
+    username: sa
+    password: ""

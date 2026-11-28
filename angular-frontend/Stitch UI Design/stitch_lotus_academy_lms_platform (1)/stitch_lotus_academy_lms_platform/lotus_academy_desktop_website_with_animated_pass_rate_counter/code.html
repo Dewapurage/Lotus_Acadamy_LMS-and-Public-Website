@@ -1,0 +1,912 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#051339",
+            "primary-container": "#1c284e",
+            "secondary": "#b61362",
+            "secondary-container": "#fd5398",
+            "surface": "#f8f9ff",
+            "surface-container-low": "#eff4ff",
+            "surface-container": "#e5eeff",
+            "surface-container-high": "#dce9ff",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#0b1c30",
+            "on-surface-variant": "#5a6072",
+            "outline-variant": "#e2e6f0",
+            "tertiary-fixed": "#8ff9aa",
+            "tertiary-container": "#003215",
+            "on-tertiary-container": "#15803d"
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        scroll-behavior: smooth;
+      }
+    }
+    .carousel-slide {
+      transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes marqueeSlide {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+    .hero-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeSlide 38s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-marquee-track {
+        animation: none;
+      }
+    }
+    /* Hero Showcase Slider styles */
+    .hero-gallery-slide {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.02);
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hero-gallery-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body class="bg-surface font-sans text-on-surface antialiased selection:bg-secondary/15 selection:text-secondary">
+<!-- TOP HEADER & BRAND NAVIGATION -->
+<header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-outline-variant/60 shadow-[0_2px_12px_rgba(5,19,57,0.03)]">
+<!-- Slim Institutional Alert Bar -->
+<div class="bg-primary text-white text-xs font-medium py-2 px-6 sm:px-12 flex justify-between items-center tracking-wide">
+<div class="flex items-center gap-2">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="">Accredited International Examination Delivery Center • Aluthgama</span>
+</div>
+<div class="hidden md:flex items-center gap-6 text-slate-300">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">call</span> +94 11 234 5678</span>
+<span class="opacity-30">|</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">location_on</span> No. 188, Welipenna Road, Aluthgama</span>
+</div>
+</div>
+<!-- Main Navigation Bar -->
+<div class="max-w-7xl mx-auto px-6 sm:px-12 h-20 flex items-center justify-between">
+<a class="flex items-center gap-3.5 group" href="#">
+<img alt="Lotus Academy Crest" class="w-12 h-12 object-contain transition-transform group-hover:scale-105 duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpLjyDwEdEh6W1tL6swZnCSF3DFZAfJ34SUiHVPq0Uhn_To_4t_QaTj7P-iDMfgTMfBktNItC9rKLDIRoREc_1_DPgtO8WX0Lin9d5dcrp_tnXBjTmF4K4vHgjXeL55IZAApDYHti4Stfb4vEXscOVwMTo2HF-GDRPvYbyGZzdd8jUeGuzuPZYaxLOHeHNbnoo3k0oArxp5rBR7T3aOTqgyqSYLiHoJnfCQk2aPhxni6h1jzSTidUYqHX4oCkzbW6Uug">
+<div class="flex flex-col">
+<span class="text-xl font-bold tracking-tight text-primary leading-tight">LOTUS ACADEMY</span>
+<span class="text-[11px] font-semibold text-secondary tracking-widest uppercase">International Languages</span>
+</div>
+</a>
+<!-- Clean Minimal Nav Links -->
+<nav class="hidden lg:flex items-center gap-8 text-[14px] font-medium text-on-surface-variant">
+<a class="text-primary font-semibold hover:text-secondary transition-colors" href="#courses">Home</a>
+<a class="hover:text-primary transition-colors" href="#about">About&nbsp;<br></a>
+<a class="hover:text-primary transition-colors" href="#faculty">Languages</a>
+<a class="hover:text-primary transition-colors" href="#admissions">Admissions</a>
+<a class="hover:text-primary transition-colors" href="#placement-test">Contact<br></a>
+</nav>
+<!-- Action Portal & CTAs -->
+<div class="flex items-center gap-4">
+<a class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-primary hover:text-secondary transition-colors" href="#admissions">Login
+        </a>
+<a class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-secondary text-white text-sm font-semibold shadow-sm hover:bg-[#a01055] transition-all duration-200" href="#admissions">Signup</a>
+</div>
+</div>
+</header>
+<!-- PROMOTIONAL ANIMATED SLIDESHOW / CAROUSEL -->
+<section class="w-full bg-gradient-to-r from-primary via-primary-container to-[#172242] text-white overflow-hidden relative border-b border-primary/20">
+<div class="max-w-7xl mx-auto px-6 sm:px-12 relative min-h-[92px] sm:min-h-[84px] flex items-center justify-center py-3">
+<!-- Slide 1 -->
+<div class="carousel-slide w-full flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left" id="promo-slide-0">
+<div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary text-white font-bold text-xs uppercase tracking-wider shadow-sm">
+            March 2025 Intake
+          </span>
+<span class="text-sm font-medium text-slate-100">
+            Admissions Now Open — Early Bird <strong class="text-secondary-container">20% Scholarship</strong> for Goethe German &amp; JLPT Japanese Batches.
+          </span>
+</div>
+<a class="shrink-0 px-4 py-1.5 rounded-md bg-white text-primary text-xs font-bold hover:bg-slate-100 transition-all flex items-center gap-1" href="#admissions">
+          Claim Scholarship <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- Slide 2 -->
+<div class="carousel-slide w-full flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left hidden" id="promo-slide-1">
+<div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-tertiary-container font-bold text-xs uppercase tracking-wider shadow-sm">
+            Free Evaluation
+          </span>
+<span class="text-sm font-medium text-slate-100">
+            Complimentary 15-Minute CEFR Placement Assessment &amp; Personalized Global Career Diagnostic.
+          </span>
+</div>
+<a class="shrink-0 px-4 py-1.5 rounded-md bg-secondary text-white text-xs font-bold hover:bg-[#a01055] transition-all flex items-center gap-1" href="#placement-test">
+          Start Free Test <span class="material-symbols-outlined text-[14px]">bolt</span>
+</a>
+</div>
+<!-- Slide 3 -->
+<div class="carousel-slide w-full flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left hidden" id="promo-slide-2">
+<div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+<span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white border border-white/20 font-bold text-xs uppercase tracking-wider shadow-sm">
+            Medical &amp; Evening Tracks
+          </span>
+<span class="text-sm font-medium text-slate-100">
+            New Evening Intensive IELTS 8.0 &amp; OET Batches for Doctors, Nurses, and Working Scholars.
+          </span>
+</div>
+<a class="shrink-0 px-4 py-1.5 rounded-md bg-white text-primary text-xs font-bold hover:bg-slate-100 transition-all flex items-center gap-1" href="#courses">
+          View Timetable <span class="material-symbols-outlined text-[14px]">calendar_today</span>
+</a>
+</div>
+<!-- Carousel Navigation Arrows & Indicators -->
+<div class="hidden xl:flex items-center gap-2 absolute right-6 top-1/2 -translate-y-1/2">
+<button aria-label="Previous promo" class="p-1 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors" onclick="prevSlide()">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full cursor-pointer transition-all bg-white" id="dot-0" onclick="setSlide(0)"></span>
+<span class="w-2 h-2 rounded-full hover:bg-white/70 cursor-pointer transition-all bg-white/40" id="dot-1" onclick="setSlide(1)"></span>
+<span class="w-2 h-2 rounded-full hover:bg-white/70 cursor-pointer transition-all bg-white/40" id="dot-2" onclick="setSlide(2)"></span>
+</div>
+<button aria-label="Next promo" class="p-1 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors" onclick="nextSlide()">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SECTION 1: SPACIOUS & AIRY HERO SECTION WITH INTERACTIVE PHOTO CAROUSEL -->
+<section class="py-16 sm:py-20 lg:py-24 bg-surface relative overflow-hidden">
+<!-- Soft ambient background grid accent -->
+<div class="absolute inset-0 pointer-events-none opacity-40 bg-[radial-gradient(#051339_1px,transparent_1px)] [background-size:24px_24px]"></div>
+<div class="relative z-10 max-w-6xl mx-auto px-6 sm:px-12 flex flex-col items-center text-center">
+<!-- Badge Pill -->
+
+<!-- Elegant Headline -->
+<h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary tracking-tight leading-[1.15] max-w-4xl">
+        Master Global Languages with <span class="text-secondary font-black">Confidence</span>
+</h1>
+<!-- Airier Subtext -->
+<p class="mt-6 text-lg sm:text-xl text-on-surface-variant font-normal leading-relaxed max-w-2xl">
+        Premier accredited international language diplomas and test preparation in Aluthgama. Structured for higher education, healthcare careers, and global migration.
+      </p>
+<!-- Prominent, Uncluttered CTAs -->
+<div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center gap-4">
+<a class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-primary text-white font-semibold text-base shadow-sm hover:bg-primary-container hover:shadow-md transition-all duration-200" href="#courses">
+          Explore Courses
+        </a>
+<a class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-white border border-outline-variant text-primary font-semibold text-base shadow-sm hover:bg-surface-container-low transition-all duration-200" href="#placement-test">Enroll Now!</a>
+</div>
+<!-- INTERACTIVE & AUTOMATED PHOTO CAROUSEL / SLIDESHOW -->
+<div class="w-full max-w-5xl mt-12 sm:mt-14 relative group select-none" id="heroPhotoCarousel" onmouseenter="pauseHeroCarousel()" onmouseleave="resumeHeroCarousel()">
+<!-- Main Carousel Frame -->
+<div class="relative w-full aspect-[16/9] sm:aspect-[21/9] md:aspect-[2.35/1] rounded-3xl overflow-hidden shadow-2xl border border-outline-variant/80 bg-primary-container">
+<!-- Slide 1: Cafe conversation with flashcards (IMAGE_3) -->
+<div class="hero-gallery-slide absolute inset-0 w-full h-full active" id="hero-slide-0">
+<img alt="Academy scholars conversational practice" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1XPxVwRl9Xb8qfY0_1_sLDS_dtXA5gRyN2kjrikdhUKK9dUmejgwnBqybQlQ6nsA27Ju5VeuzOg4CHf1lBOqkO7p2R4LJAizvjKIyZN07cCPC-aRXqvM6RXd3iB-OYsM8QX2QfFAKWhzu4afb0iKJ3RZhf6GaKbDnxVimU1xy_kesnwHweYvwKBpDHdagVw0h7QTENBQe1bGDEgDXIwHsFOIXmQPlybUZnbB4N7vSqBSY8YUf5L-tH4JA">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-5 left-6 sm:bottom-7 sm:left-8 text-left max-w-md">
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider mb-1.5 border border-white/20">Immersive Learning</span>
+<h4 class="text-white text-base sm:text-lg font-bold">Interactive Language Circles &amp; Fluency Clubs</h4>
+<p class="text-slate-200 text-xs sm:text-sm mt-0.5 line-clamp-1">German and Japanese conversational mastery with certified peer mentors.</p>
+</div>
+</div>
+<!-- Slide 2: High-tech language laboratory (IMAGE_4) -->
+<div class="hero-gallery-slide absolute inset-0 w-full h-full" id="hero-slide-1">
+<img alt="Acoustic phonetics and audio laboratory" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1XYcC43O1ueddDe7h4tuAltiiP1nkxT9dxHN7ljKGgHU_Jjh1ICFoesjQlYQORL-QJyX6Hjs5MJ8wkEXOrLh8uDJ_a5jYhhJIHYkJaZ_ux8G2_I6oBMO0_4ZKzgRni6A4DWvTT2kwK0rfrJmLdAsq3cQf2ppsHiPQeirSOwMmG5j5tiag7QsfNQX8etJZ112JZVRK2zrUwE6yO8-NtQJX4tMuqhY19crGBxNO8aCBJOSmCR5ULXwewzeg">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-5 left-6 sm:bottom-7 sm:left-8 text-left max-w-md">
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-secondary/80 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider mb-1.5 border border-secondary/40">State-Of-The-Art Labs</span>
+<h4 class="text-white text-base sm:text-lg font-bold">Calibrated Audio &amp; Exam Simulation Stations</h4>
+<p class="text-slate-200 text-xs sm:text-sm mt-0.5 line-clamp-1">Real-time phonetic analysis and live IELTS/TOEFL listening booths.</p>
+</div>
+</div>
+<!-- Slide 3: Collaborative library session (IMAGE_5) -->
+<div class="hero-gallery-slide absolute inset-0 w-full h-full" id="hero-slide-2">
+<img alt="Multicultural academic library and research" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1VpDNLadG5I6wsoeJDLt_KZofjhlCl2kpmnMjie8ZA69b4EmdulPgAYF5D5bMu5W6t98_rd1FO01rpsU4nS93damLPwsAVZK8V0bcDwZ_Tw5hhr2Z-l7DbsIBA_p-4aOHX5KmYPoyDnHESXhOWbYebjqo9P5pUYaeA5izQKE5o7CycANvd0InZqkhR5ALWfIQ7SGn6gzl8dOkoK014yroLnJ61fYjeqYUUut5F5Rhv0L0_treLmpUbsPQ">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-5 left-6 sm:bottom-7 sm:left-8 text-left max-w-md">
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider mb-1.5 border border-white/20">Academy Excellence</span>
+<h4 class="text-white text-base sm:text-lg font-bold">Comprehensive International Resource Center</h4>
+<p class="text-slate-200 text-xs sm:text-sm mt-0.5 line-clamp-1">Over 3,000 official CEFR European &amp; Asian curriculum repositories.</p>
+</div>
+</div>
+<!-- Slide 4: Authentic cohort workshop (using high quality academy photo) -->
+<div class="hero-gallery-slide absolute inset-0 w-full h-full" id="hero-slide-3">
+<img alt="Global pathway lecture and faculty coaching" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1VpDNLadG5I6wsoeJDLt_KZofjhlCl2kpmnMjie8ZA69b4EmdulPgAYF5D5bMu5W6t98_rd1FO01rpsU4nS93damLPwsAVZK8V0bcDwZ_Tw5hhr2Z-l7DbsIBA_p-4aOHX5KmYPoyDnHESXhOWbYebjqo9P5pUYaeA5izQKE5o7CycANvd0InZqkhR5ALWfIQ7SGn6gzl8dOkoK014yroLnJ61fYjeqYUUut5F5Rhv0L0_treLmpUbsPQ">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/25 to-transparent"></div>
+<div class="absolute bottom-5 left-6 sm:bottom-7 sm:left-8 text-left max-w-md">
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-tertiary-container text-[11px] font-bold uppercase tracking-wider mb-1.5">Elite Coaching</span>
+<h4 class="text-white text-base sm:text-lg font-bold">15-Scholar Personalized Seminars</h4>
+<p class="text-slate-200 text-xs sm:text-sm mt-0.5 line-clamp-1">Direct individual mentoring for visa interview clearance and medical licensure.</p>
+</div>
+</div>
+<!-- Left & Right Manual Control Arrows -->
+<button aria-label="Previous photo" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/80 hover:bg-white text-primary backdrop-blur-md shadow-lg flex items-center justify-center transition-all duration-200 opacity-90 group-hover:opacity-100 hover:scale-105 z-20" onclick="prevHeroSlide()">
+<span class="material-symbols-outlined text-xl sm:text-2xl">chevron_left</span>
+</button>
+<button aria-label="Next photo" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/80 hover:bg-white text-primary backdrop-blur-md shadow-lg flex items-center justify-center transition-all duration-200 opacity-90 group-hover:opacity-100 hover:scale-105 z-20" onclick="nextHeroSlide()">
+<span class="material-symbols-outlined text-xl sm:text-2xl">chevron_right</span>
+</button>
+<!-- Slide Indicators / Dots -->
+<div class="absolute bottom-5 sm:bottom-7 right-6 sm:right-8 flex items-center gap-2 z-20">
+<button aria-label="Slide 1" class="h-2 w-7 rounded-full bg-white transition-all duration-300" id="hero-dot-0" onclick="setHeroSlide(0)"></button>
+<button aria-label="Slide 2" class="h-2 w-2 rounded-full bg-white/50 hover:bg-white/80 transition-all duration-300" id="hero-dot-1" onclick="setHeroSlide(1)"></button>
+<button aria-label="Slide 3" class="h-2 w-2 rounded-full bg-white/50 hover:bg-white/80 transition-all duration-300" id="hero-dot-2" onclick="setHeroSlide(2)"></button>
+<button aria-label="Slide 4" class="h-2 w-2 rounded-full bg-white/50 hover:bg-white/80 transition-all duration-300" id="hero-dot-3" onclick="setHeroSlide(3)"></button>
+</div>
+</div>
+</div>
+<!-- Clean Highlight Strip (4 Stat Badges) -->
+<div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-8 pt-10 border-t border-outline-variant/70 w-full max-w-4xl">
+<div class="flex flex-col items-center">
+<span class="text-3xl font-bold text-primary" data-target="98.4" id="pass-rate-counter">98.4%</span>
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider mt-1">Exam Pass Rate</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-3xl font-bold text-primary">5 Core</span>
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider mt-1">Global Languages</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-3xl font-bold text-primary">1,400+</span>
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider mt-1">Certified Alumni</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-3xl font-bold text-primary">15 Max</span>
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider mt-1">Students Per Cohort</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: CLEAN MINIMALIST LANGUAGE CARDS -->
+<section class="py-24 bg-white border-y border-outline-variant/50" id="courses">
+<div class="max-w-6xl mx-auto px-6 sm:px-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+<div>
+<span class="text-xs font-bold text-secondary uppercase tracking-widest">Targeted Academic Disciplines</span>
+<h2 class="text-3xl font-bold text-primary tracking-tight mt-1">Accredited Language Programs</h2>
+</div>
+<p class="text-sm text-on-surface-variant max-w-md">
+          Standardized CEFR-aligned curricula delivered by certified native and Cambridge-trained lecturers.
+        </p>
+</div>
+<!-- 5 Simplified Language Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- English -->
+<div class="p-8 rounded-2xl bg-surface border border-outline-variant/80 hover:border-secondary/30 hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-primary shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">translate</span>
+</span>
+<span class="text-xs font-bold text-secondary px-2.5 py-1 bg-secondary/10 rounded-full">IELTS • OET</span>
+</div>
+<h3 class="text-xl font-bold text-primary mb-2">English Academic &amp; OET</h3>
+<p class="text-sm text-on-surface-variant font-normal leading-relaxed mb-6">
+              Targeted preparation for IELTS Academic Band 7.5+ and OET Medical Registration for healthcare professionals.
+            </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="text-xs px-2.5 py-1 rounded bg-white text-on-surface border border-outline-variant/60 font-medium">12 Weeks</span>
+<span class="text-xs px-2.5 py-1 rounded bg-white text-on-surface border border-outline-variant/60 font-medium">Exam Simulation</span>
+</div>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-bold text-primary group-hover:text-secondary transition-colors" href="#admissions">
+            View Syllabus <span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+<!-- German -->
+<div class="p-8 rounded-2xl bg-surface border border-outline-variant/80 hover:border-secondary/30 hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-primary shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">public</span>
+</span>
+<span class="text-xs font-bold text-secondary px-2.5 py-1 bg-secondary/10 rounded-full">Goethe A1–B2</span>
+</div>
+<h3 class="text-xl font-bold text-primary mb-2">German (Deutsch)</h3>
+<p class="text-sm text-on-surface-variant font-normal leading-relaxed mb-6">
+              Official pathway for German State Academy & Higher Education entry and fast-track Pflegekräfte nursing relocation visas.
+            </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="text-xs px-2.5 py-1 rounded bg-white text-on-surface border border-outline-variant/60 font-medium">16 Weeks</span>
+<span class="text-xs px-2.5 py-1 rounded bg-white text-on-surface border border-outline-variant/60 font-medium">DAAD Mentored</span>
+</div>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-bold text-primary group-hover:text-secondary transition-colors" href="#admissions">
+            View Syllabus <span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+<!-- Japanese -->
+<div class="p-8 rounded-2xl bg-surface border border-outline-variant/80 hover:border-secondary/30 hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-primary shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">record_voice_over</span>
+</span>
+<span class="text-xs font-bold text-secondary px-2.5 py-1 bg-secondary/10 rounded-full">JLPT N5–N2</span>
+</div>
+<h3 class="text-xl font-bold text-primary mb-2">Japanese (Nihongo)</h3>
+<p class="text-sm text-on-surface-variant font-normal leading-relaxed mb-6">
+              Complete immersion with Kanji laboratories and SSW engineering worker interview coaching.
+            </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="text-xs px-2.5 py-1 rounded bg-white text-on-surface border border-outline-variant/60 font-medium">20 Weeks</span>
+<span class="text-xs px-2.5 py-1 rounded bg-white text-on-surface border border-outline-variant/60 font-medium">Native Sensei</span>
+</div>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-bold text-primary group-hover:text-secondary transition-colors" href="#admissions">
+            View Syllabus <span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+<!-- French -->
+<div class="p-8 rounded-2xl bg-surface border border-outline-variant/80 hover:border-secondary/30 hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-primary shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">forum</span>
+</span>
+<span class="text-xs font-bold text-secondary px-2.5 py-1 bg-secondary/10 rounded-full">TCF &amp; DELF</span>
+</div>
+<h3 class="text-xl font-bold text-primary mb-2">French (Français)</h3>
+<p class="text-sm text-on-surface-variant font-normal leading-relaxed mb-6">
+              Structured preparation for Canada Express Entry NCLC 7 points boost and Quebec immigration streams.
+            </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="text-xs px-2.5 py-1 rounded bg-white text-on-surface border border-outline-variant/60 font-medium">14 Weeks</span>
+<span class="text-xs px-2.5 py-1 rounded bg-white text-on-surface border border-outline-variant/60 font-medium">Oral Phonetics</span>
+</div>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-bold text-primary group-hover:text-secondary transition-colors" href="#admissions">
+            View Syllabus <span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+<!-- Russian -->
+<div class="p-8 rounded-2xl bg-surface border border-outline-variant/80 hover:border-secondary/30 hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-primary shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">medical_services</span>
+</span>
+<span class="text-xs font-bold text-secondary px-2.5 py-1 bg-secondary/10 rounded-full">TORFL State</span>
+</div>
+<h3 class="text-xl font-bold text-primary mb-2">Russian Language</h3>
+<p class="text-sm text-on-surface-variant font-normal leading-relaxed mb-6">
+              Specialized Cyrillic grammar and clinical vocabulary designed for MBBS medical scholars and aviation students.
+            </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="text-xs px-2.5 py-1 rounded bg-white text-on-surface border border-outline-variant/60 font-medium">12 Weeks</span>
+<span class="text-xs px-2.5 py-1 rounded bg-white text-on-surface border border-outline-variant/60 font-medium">Clinical Track</span>
+</div>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-bold text-primary group-hover:text-secondary transition-colors" href="#admissions">
+            View Syllabus <span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+<!-- Migration Auxiliary Programs -->
+<div class="p-8 rounded-2xl bg-primary text-white flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl">explore</span>
+</span>
+<span class="text-xs font-bold text-tertiary-fixed px-2.5 py-1 bg-white/10 rounded-full">Specialized Tracks</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">Auxiliary Programs</h3>
+<p class="text-sm text-slate-300 font-normal leading-relaxed mb-6">
+              Fast-track diplomas including Italian (CILS), Korean (EPS-TOPIK), and Mandarin Chinese (HSK).
+            </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="text-xs px-2.5 py-1 rounded bg-white/10 text-white font-medium">Korean EPS</span>
+<span class="text-xs px-2.5 py-1 rounded bg-white/10 text-white font-medium">Italian CILS</span>
+<span class="text-xs px-2.5 py-1 rounded bg-white/10 text-white font-medium">Chinese HSK</span>
+</div>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-bold text-secondary-container hover:text-white transition-colors" href="#admissions">
+            Inquire Auxiliary Tracks <span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: REFINED ABOUT & CHAIRMAN'S PERSPECTIVE -->
+<section class="py-24 bg-surface" id="about">
+<div class="max-w-6xl mx-auto px-6 sm:px-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<!-- Left Column: Key Institutional Pillars -->
+<div class="lg:col-span-6 flex flex-col">
+<span class="text-xs font-bold text-secondary uppercase tracking-widest">Our Heritage</span>
+<h2 class="text-3xl font-bold text-primary tracking-tight mt-2 mb-6">
+            Bridging Sri Lankan Scholars with Global Opportunities
+          </h2>
+<p class="text-base text-on-surface-variant font-normal leading-relaxed mb-8">
+            Founded in Aluthgama under the conviction that <em>Knowledge is Power</em>, Lotus Academy provides rigorous, uncompromised foreign language education with authentic testing standards.
+          </p>
+<div class="space-y-5">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-white border border-outline-variant flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-xl">verified</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-primary">Accredited Exam Partner</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Direct partner alignment with British Council, Goethe-Institut, and Japan Foundation testing syllabi.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-white border border-outline-variant flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-xl">school</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-primary">Native &amp; Evaluator Faculty</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Instruction led exclusively by Cambridge CELTA trainers, DAAD scholars, and certified native examiners.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-white border border-outline-variant flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-xl">headphones</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-primary">Calibrated Audio Testing Labs</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">High-fidelity acoustic phonetic testing stations mirroring real international exam centers.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Chairman's Perspective -->
+<div class="lg:col-span-6 bg-white rounded-2xl p-8 sm:p-10 border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-4xl text-secondary mb-4">format_quote</span>
+<p class="text-lg font-medium text-primary italic leading-relaxed mb-8">
+              "When a scholar masters a language, they shatter geographic barriers. Our duty is to ensure every Sri Lankan youth arrives overseas not as an outsider, but as an articulate scholar armed with certified credentials and supreme confidence."
+            </p>
+</div>
+<div class="flex items-center gap-4 pt-6 border-t border-outline-variant/60">
+<img alt="Deshabandu Dr. Nihal Jayasuriya" class="w-14 h-14 rounded-full object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbdwsBF7SB8JVgl0J297S4dmxzbFeEzN3-b9qtnJbdXFHKDSawfFBogBhBkUfcKZhUACcmSXFDhS3_V_lN11TTRrCQ3CO3ZuD7vfzyQNP-pqgn7gMJqSzd0EHZjPypBl_Jn8B4cSbqIMerPXHFTKCcALQBJuti8arYChNEQIn72hfGsbAXnfpGUtpG6xvpnv07cTazrzEwdppLk3Z9FiBpArT5wvvUu7gRSXENKDAJRte12F36evip">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-primary">Deshabandu Dr. Nihal Jayasuriya</span>
+<span class="text-xs text-on-surface-variant">Founding Chairman &amp; Trustee</span>
+<span class="text-[11px] font-semibold text-secondary">Fellow, Asian Linguistics Society</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: STREAMLINED FACULTY PROFILES -->
+<section class="py-24 bg-white border-y border-outline-variant/50" id="faculty">
+<div class="max-w-6xl mx-auto px-6 sm:px-12">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-xs font-bold text-secondary uppercase tracking-widest">Academic Excellence</span>
+<h2 class="text-3xl font-bold text-primary tracking-tight mt-1">Distinguished Faculty</h2>
+<p class="text-sm text-on-surface-variant mt-2">
+          Learn under recognized native and certified examiners with decades of proven international experience.
+        </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Faculty 1 -->
+<div class="rounded-xl overflow-hidden bg-surface border border-outline-variant/70 hover:shadow-md transition-all duration-300">
+<div class="h-56 w-full relative">
+<img alt="Dr. Aruni Fernando" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4PD5c6PzpQUWQV3FAX0aucqCsB7KayU2umPaQjZc4k5hbSyiG0aDVtFPJ2wPw74apI48KI4Lclbr-mk_OixkmSpwRRXow_H7lZ7UVWYSswm0hApdjPJ3YArK4HERmNHakYI_x3JHhYQ7mjY7p_1vqnKOTT0KCfdgCLzWUlxSeuqJ99rk3iCusBle7cseR2beRrGIBc_FBWBiqV-5MTOOqkTTOam0f5ybrJeIJG2XfsJQazOpj_1Cn">
+<span class="absolute bottom-2 left-2 bg-primary/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">CELTA Trainer</span>
+</div>
+<div class="p-5">
+<h4 class="font-bold text-primary text-base">Dr. Aruni Fernando</h4>
+<p class="text-xs font-semibold text-secondary mt-0.5">Head of English &amp; IELTS</p>
+<p class="text-xs text-on-surface-variant mt-2 font-medium">99.2% Band 7.5+ Pass Rate</p>
+</div>
+</div>
+<!-- Faculty 2 -->
+<div class="rounded-xl overflow-hidden bg-surface border border-outline-variant/70 hover:shadow-md transition-all duration-300">
+<div class="h-56 w-full relative">
+<img alt="Sensei Kenji Tanaka" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHz47DiD5RE9azI5KD5ZIi05UKInyispHDgOYzaoriANdN_3L6XokmXZ_7YAGrOALkz9GelBJrYprEEiBGAKHGWWLCVXB-A-GbusRcYCPg9QXjDoWw_Rr1H7qrnhgSvp_YeteuwzrfS5yjuxmbXOtl-qiNnRO3UeRkGhlae-Xofz49IbeGZG3e5C3N3YkBM1DMIWAAVS0dGvP_QIx1n2CVTkXXmm9L_Cs5x_lfGWAAds8AjCZsF-69">
+<span class="absolute bottom-2 left-2 bg-primary/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">Tokyo Language Academy Alumnus</span>
+</div>
+<div class="p-5">
+<h4 class="font-bold text-primary text-base">Sensei Kenji Tanaka</h4>
+<p class="text-xs font-semibold text-secondary mt-0.5">Director of Japanese Studies</p>
+<p class="text-xs text-on-surface-variant mt-2 font-medium">480+ SSW Visa Placements</p>
+</div>
+</div>
+<!-- Faculty 3 -->
+<div class="rounded-xl overflow-hidden bg-surface border border-outline-variant/70 hover:shadow-md transition-all duration-300">
+<div class="h-56 w-full relative">
+<img alt="Herr Lukas Weber" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvNFkT85rsRYng1yV_Jq0NwXVNyAJ-sJIfY4fuBdgfwU0SSJNJ1Pu8CigfKyNk-m1RZo1KX9aK-mRPvtFMoPVRveytKPQONKmR8H1tuNlb3gvMFy6DKPj3f5pt1Fh80tGADwvTwsDzAhESmYGZmI1RvajeDuM-YNFO3ij6htO1avTYzYwbtJtJDCJSICwFrBQ5OdESK_COy8BKmVl7q_0_haBeOvSTR5X4ygbPi8ce-QjbdPmqPod_">
+<span class="absolute bottom-2 left-2 bg-primary/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">Goethe Examiner</span>
+</div>
+<div class="p-5">
+<h4 class="font-bold text-primary text-base">Herr Lukas Weber</h4>
+<p class="text-xs font-semibold text-secondary mt-0.5">Senior German Lecturer</p>
+<p class="text-xs text-on-surface-variant mt-2 font-medium">97.8% Goethe First-Attempt</p>
+</div>
+</div>
+<!-- Faculty 4 -->
+<div class="rounded-xl overflow-hidden bg-surface border border-outline-variant/70 hover:shadow-md transition-all duration-300">
+<div class="h-56 w-full relative">
+<img alt="Mme. Claire Dubois" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj3CieU_3oJeunHl0OmzX6uav6ftrTul3wMa5q4UzGd2bvCbKyI4BtOhfd0JpWDgpRab-ZCS6p2QqUyb4NY-tshem9g2F_M2jszJogFXOHP7VNm6N9tpaq7PD9bD7zEJAxsaH9OOP1JjRivvPZnMhTA_Gr9Jhkls1FOwUF-FwfLLXJVnKnYwNnccjzQLmQ9CfJHhRP361FWBrzNnFwgurc25_hy2rs8sFaOeQ5dgrZ6BEzsBYIs6gy">
+<span class="absolute bottom-2 left-2 bg-primary/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">Alliance Française</span>
+</div>
+<div class="p-5">
+<h4 class="font-bold text-primary text-base">Mme. Claire Dubois</h4>
+<p class="text-xs font-semibold text-secondary mt-0.5">Head of French &amp; TCF</p>
+<p class="text-xs text-on-surface-variant mt-2 font-medium">210+ NCLC 7 Achievers</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: AIRY PLACEMENT DIAGNOSTIC & ENROLLMENT CTA -->
+<section class="py-24 bg-surface" id="placement-test">
+<div class="max-w-6xl mx-auto px-6 sm:px-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+<!-- Left: Quick CEFR Diagnostic Tool -->
+<div class="lg:col-span-5 bg-white p-8 sm:p-10 rounded-2xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<span class="text-xs font-bold text-secondary uppercase tracking-widest">Self-Diagnostic</span>
+<h3 class="text-2xl font-bold text-primary tracking-tight mt-1 mb-3">Assess Your CEFR Level</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+              Take our 15-minute diagnostic test to identify your current level (A1 to C2) and get direct recommendations.
+            </p>
+<div class="p-4 rounded-xl bg-surface-container-low mb-6">
+<span class="text-xs font-semibold text-primary block mb-2">Sample Question (Grammar Agility):</span>
+<p class="text-xs text-on-surface italic mb-3 font-medium">"Had the applicant submitted the documents earlier, the visa _______ approved immediately."</p>
+<div class="grid grid-cols-2 gap-2" id="sample-quiz">
+<button class="text-left px-3 py-2 text-xs rounded bg-white border border-outline-variant hover:border-primary transition-colors" onclick="checkSample(false, this)">
+                  A) would be
+                </button>
+<button class="text-left px-3 py-2 text-xs rounded bg-white border border-outline-variant hover:border-primary transition-colors" onclick="checkSample(true, this)">
+                  B) would have been
+                </button>
+<button class="text-left px-3 py-2 text-xs rounded bg-white border border-outline-variant hover:border-primary transition-colors" onclick="checkSample(false, this)">
+                  C) had been
+                </button>
+<button class="text-left px-3 py-2 text-xs rounded bg-white border border-outline-variant hover:border-primary transition-colors" onclick="checkSample(false, this)">
+                  D) will be
+                </button>
+</div>
+<p class="text-xs font-semibold mt-2.5 hidden" id="sample-feedback"></p>
+</div>
+</div>
+<a class="w-full py-3 rounded-lg bg-secondary text-white text-center text-sm font-semibold hover:bg-[#a01055] transition-colors flex items-center justify-center gap-1.5 shadow-sm" href="#admissions">
+<span class="">Start Full 15-Min Test</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+<!-- Right: Streamlined Admissions Reservation Card -->
+<div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-2xl border border-outline-variant shadow-sm" id="admissions">
+<div class="mb-6">
+<span class="text-xs font-bold text-secondary uppercase tracking-widest">March 2025 Admissions</span>
+<h3 class="text-2xl font-bold text-primary tracking-tight mt-1">Reserve Your Academic Seat</h3>
+<p class="text-sm text-on-surface-variant mt-1">
+              Classes are capped at 15 scholars to maintain personalized instruction.
+            </p>
+</div>
+<form class="space-y-4" onsubmit="handleEnroll(event)">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-semibold text-primary mb-1">Full Name</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-outline-variant text-sm text-on-surface focus:outline-none focus:border-primary focus:bg-white transition-all" placeholder="e.g. Kasun Bandara" required="" type="text">
+</div>
+<div>
+<label class="block text-xs font-semibold text-primary mb-1">WhatsApp / Contact Mobile</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-outline-variant text-sm text-on-surface focus:outline-none focus:border-primary focus:bg-white transition-all" placeholder="+94 77 123 4567" required="" type="tel">
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-semibold text-primary mb-1">Language Discipline</label>
+<select class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-outline-variant text-sm text-on-surface focus:outline-none focus:border-primary focus:bg-white transition-all">
+<option>German (Goethe-Zertifikat A1-B2)</option>
+<option>Japanese (JLPT N5-N2)</option>
+<option>English (IELTS Academic / OET)</option>
+<option>French (TCF Canada / DELF)</option>
+<option>Russian (TORFL Medical)</option>
+<option>Other / Auxiliary Track</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-primary mb-1">Preferred Schedule</label>
+<select class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-outline-variant text-sm text-on-surface focus:outline-none focus:border-primary focus:bg-white transition-all">
+<option>Weekend Intensive (Sat &amp; Sun)</option>
+<option>Weekday Evening (Tues &amp; Thurs)</option>
+<option>Weekday Morning (Full-time)</option>
+<option>Global Live Virtual Hybrid</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-primary mb-1">Candidate Target / Notes (Optional)</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-outline-variant text-sm text-on-surface focus:outline-none focus:border-primary focus:bg-white transition-all" placeholder="e.g. Preparing for German B2 Nursing Visa by September 2025" type="text">
+</div>
+<button class="w-full mt-2 py-3.5 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primary-container shadow-sm transition-all flex items-center justify-center gap-2" type="submit">
+<span class="">Submit Application &amp; Hold Seat</span>
+<span class="material-symbols-outlined text-base">send</span>
+</button>
+<div class="hidden p-3 rounded-lg bg-tertiary-fixed/30 text-on-tertiary-container text-xs font-bold flex items-center gap-2 border border-tertiary-fixed" id="enroll-success">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span class="">Inquiry received! An academic counselor will contact you via WhatsApp shortly.</span>
+</div>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- ACCREDITATIONS STRIP -->
+<div class="py-12 bg-white border-t border-outline-variant/60">
+<div class="max-w-6xl mx-auto px-6 sm:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
+        Official Testing Partners &amp; Syllabi Affiliations
+      </span>
+<div class="flex flex-wrap items-center gap-8 text-sm font-bold text-primary">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span> British Council IELTS</span>
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span> Goethe-Institut</span>
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span> Japan Foundation</span>
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary-container"></span> Alliance Française</span>
+</div>
+</div>
+</div>
+<!-- CLEAN INSTITUTIONAL FOOTER -->
+<footer class="bg-primary text-white pt-16 pb-12">
+<div class="max-w-6xl mx-auto px-6 sm:px-12">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12 pb-12 border-b border-white/10">
+<div class="md:col-span-2 flex flex-col items-start gap-4">
+<div class="flex items-center gap-3">
+<img alt="Lotus Academy" class="w-10 h-10 object-contain brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4SP2Dk2xQW4OLJJr1KufsrA5SuHSy12FpHOWL81NXDw8NJC_CyXsj7C287LRiHIBnLf1NeCkHu31kFLqvx-XzQAs3pmMvQi1I_T_p0V1SuNp_6TcTd98Q-lPJqxT5sOEaML7YcTtlfylFFj6Yd6VYRJbCoIV_jdQR2O-6sPMqqjKLHazjf6NR4VhAaE8MUJT1e1QMne7cwrySvD_x2w5qjx7pLHi4ZS1NnkTbX5pTph-P_uTLj6oE8UZMgcZgKqU4h07cYXxEsEo9-w">
+<div class="flex flex-col">
+<span class="text-lg font-bold tracking-tight text-white">Lotus Academy</span>
+<span class="text-[10px] font-semibold text-secondary-container tracking-wider uppercase">School of Languages</span>
+</div>
+</div>
+<p class="text-sm text-slate-300 max-w-sm leading-relaxed">
+            Aluthgama’s premier accredited academy center for international language certifications, exam delivery, and CEFR academic diplomas.
+          </p>
+<div class="text-xs text-slate-400 space-y-1 mt-2">
+<p class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px]">pin_drop</span> No. 188, Welipenna Road, Aluthgama, Aluthgama, Sri Lanka</p>
+<p class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px]">schedule</span> Mon – Sat: 08:30 AM – 06:30 PM IST</p>
+</div>
+</div>
+<div>
+<h5 class="text-sm font-bold text-white mb-4">Core Disciplines</h5>
+<ul class="text-xs text-slate-300 space-y-2.5">
+<li class=""><a class="hover:text-white transition-colors" href="#courses">English (IELTS / OET)</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#courses">German (Goethe A1-B2)</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#courses">Japanese (JLPT N5-N2)</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#courses">French (DELF / TCF)</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#courses">Russian (TORFL Medical)</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-sm font-bold text-white mb-4">Admissions &amp; LMS</h5>
+<ul class="text-xs text-slate-300 space-y-2.5">
+<li class=""><a class="hover:text-white transition-colors" href="#admissions">Reserve Intake Seat</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#placement-test">Online CEFR Diagnostic</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#faculty">Faculty Directory</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#admissions">Student Portal Login</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#">Institutional Accreditations</a></li>
+</ul>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+<span class="">© 2025 Lotus Academy. All rights reserved. Knowledge is Power.</span>
+<div class="flex gap-6">
+<a class="hover:text-slate-200 transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-slate-200 transition-colors" href="#">Examination By-laws</a>
+<a class="hover:text-slate-200 transition-colors" href="#">Terms of Enrollment</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- SCRIPT FOR ANIMATED PROMOTIONAL SLIDESHOW & INTERACTION -->
+<script>
+    let currentSlide = 0;
+    const totalSlides = 3;
+    let autoSlideInterval;
+
+    function showSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      for (let i = 0; i < totalSlides; i++) {
+        const slide = document.getElementById(`promo-slide-${i}`);
+        const dot = document.getElementById(`dot-${i}`);
+        if (i === currentSlide) {
+          slide.classList.remove('hidden');
+          if (dot) {
+            dot.classList.remove('bg-white/40');
+            dot.classList.add('bg-white');
+          }
+        } else {
+          slide.classList.add('hidden');
+          if (dot) {
+            dot.classList.remove('bg-white');
+            dot.classList.add('bg-white/40');
+          }
+        }
+      }
+    }
+
+    function nextSlide() {
+      showSlide(currentSlide + 1);
+      resetAutoSlide();
+    }
+
+    function prevSlide() {
+      showSlide(currentSlide - 1);
+      resetAutoSlide();
+    }
+
+    function setSlide(i) {
+      showSlide(i);
+      resetAutoSlide();
+    }
+
+    function resetAutoSlide() {
+      clearInterval(autoSlideInterval);
+      autoSlideInterval = setInterval(() => {
+        showSlide(currentSlide + 1);
+      }, 5500);
+    }
+
+    resetAutoSlide();
+
+    // Quick quiz interaction
+    function checkSample(isCorrect, btn) {
+      const feedback = document.getElementById('sample-feedback');
+      feedback.classList.remove('hidden');
+      if (isCorrect) {
+        feedback.innerText = 'Correct! (Third Conditional Structure - CEFR C1 Level)';
+        feedback.className = 'text-xs font-semibold mt-2.5 text-on-tertiary-container block';
+        btn.classList.add('bg-tertiary-fixed/40', 'border-tertiary-container');
+      } else {
+        feedback.innerText = 'Incorrect. "would have been" is required for past conditional.';
+        feedback.className = 'text-xs font-semibold mt-2.5 text-secondary block';
+      }
+    }
+
+    // Form confirmation
+    function handleEnroll(e) {
+      e.preventDefault();
+      const success = document.getElementById('enroll-success');
+      success.classList.remove('hidden');
+      e.target.reset();
+    }
+  </script>
+<!-- SCRIPT FOR HERO PHOTO CAROUSEL / SLIDESHOW -->
+<script>
+  let heroPhotoIdx = 0;
+  const heroPhotoTotal = 4;
+  let heroPhotoTimer = null;
+
+  function showHeroPhoto(idx) {
+    heroPhotoIdx = (idx + heroPhotoTotal) % heroPhotoTotal;
+    for (let i = 0; i < heroPhotoTotal; i++) {
+      const slide = document.getElementById(`hero-slide-${i}`);
+      const dot = document.getElementById(`hero-dot-${i}`);
+      if (slide) {
+        if (i === heroPhotoIdx) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      }
+      if (dot) {
+        if (i === heroPhotoIdx) {
+          dot.className = 'h-2 w-7 rounded-full bg-white transition-all duration-300';
+        } else {
+          dot.className = 'h-2 w-2 rounded-full bg-white/50 hover:bg-white/80 transition-all duration-300';
+        }
+      }
+    }
+  }
+
+  function nextHeroSlide() {
+    showHeroPhoto(heroPhotoIdx + 1);
+    resetHeroCarouselTimer();
+  }
+
+  function prevHeroSlide() {
+    showHeroPhoto(heroPhotoIdx - 1);
+    resetHeroCarouselTimer();
+  }
+
+  function setHeroSlide(idx) {
+    showHeroPhoto(idx);
+    resetHeroCarouselTimer();
+  }
+
+  function startHeroCarouselTimer() {
+    if (heroPhotoTimer) clearInterval(heroPhotoTimer);
+    heroPhotoTimer = setInterval(() => {
+      showHeroPhoto(heroPhotoIdx + 1);
+    }, 3500);
+  }
+
+  function pauseHeroCarousel() {
+    if (heroPhotoTimer) {
+      clearInterval(heroPhotoTimer);
+      heroPhotoTimer = null;
+    }
+  }
+
+  function resumeHeroCarousel() {
+    startHeroCarouselTimer();
+  }
+
+  function resetHeroCarouselTimer() {
+    pauseHeroCarousel();
+    startHeroCarouselTimer();
+  }
+
+  // Initialize auto-advance
+  startHeroCarouselTimer();
+</script>
+<!-- SCRIPT FOR PASS RATE COUNT-UP ANIMATION -->
+<script>
+  (function initPassRateCountUp() {
+    const counterEl = document.getElementById('pass-rate-counter');
+    if (!counterEl) return;
+
+    const targetVal = 98.4;
+    const duration = 1000; // exactly 1000ms
+
+    // Accessibility check: immediately display target if reduced-motion preferred
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      counterEl.textContent = targetVal.toFixed(1) + '%';
+      return;
+    }
+
+    let startTime = null;
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      // Smooth ease-out quad transition
+      const easeProgress = 1 - (1 - progress) * (1 - progress);
+      const currentVal = (targetVal * easeProgress).toFixed(1);
+
+      counterEl.textContent = currentVal + '%';
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        counterEl.textContent = targetVal.toFixed(1) + '%';
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        counterEl.textContent = '0.0%';
+        requestAnimationFrame(step);
+      });
+    } else {
+      counterEl.textContent = '0.0%';
+      requestAnimationFrame(step);
+    }
+  })();
+</script>
+
+
+</body></html>

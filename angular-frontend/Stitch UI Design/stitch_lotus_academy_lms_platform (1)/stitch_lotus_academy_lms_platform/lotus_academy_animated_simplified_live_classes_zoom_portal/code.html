@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<title>Live Classes &amp; Virtual Labs - Lotus Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#051339",
+            "primary-container": "#1C284E",
+            "secondary": "#DE3A80",
+            "secondary-container": "#FD5398",
+            "surface": "#F8F9FF",
+            "surface-container-lowest": "#FFFFFF",
+            "surface-container-low": "#EFF4FF",
+            "surface-container": "#E5EEFF",
+            "surface-container-high": "#DCE9FF",
+            "surface-container-highest": "#D3E4FE",
+            "on-surface": "#0B1C30",
+            "on-surface-variant": "#45464E",
+            "outline": "#76767F",
+            "outline-variant": "#C6C6CF",
+            "tertiary": "#00875A",
+            "tertiary-container": "#E3FCEF",
+            "on-tertiary-container": "#006644"
+          },
+          fontFamily: {
+            sans: ["'Plus Jakarta Sans'", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #DCE9FF;
+        border-radius: 9999px;
+      }
+    }
+
+    /* Keyframes for Lively Polish */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(222, 58, 128, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(222, 58, 128, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(222, 58, 128, 0); }
+    }
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.8; }
+    }
+    .pulse-indicator {
+      animation: pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    .dot-flash {
+      animation: pulse-dot 1.4s ease-in-out infinite;
+    }
+
+    @keyframes soundwave {
+      0%, 100% { height: 6px; }
+      50% { height: 26px; }
+    }
+    .wave-bar {
+      animation: soundwave 1.1s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(1) { animation-delay: 0.1s; }
+    .wave-bar:nth-child(2) { animation-delay: 0.35s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.25s; }
+    .wave-bar:nth-child(6) { animation-delay: 0.55s; }
+    .wave-bar:nth-child(7) { animation-delay: 0.2s; }
+    .wave-bar:nth-child(8) { animation-delay: 0.4s; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-card-in {
+      animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Motion reduction fallback */
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-indicator, .dot-flash, .wave-bar, .animate-card-in {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F6F8FC] text-on-surface antialiased min-h-screen flex flex-row">
+<!-- Persistent Left Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest border-r border-[#E2E8F4] z-50 flex flex-col justify-between shadow-[0_2px_12px_rgba(20,30,60,0.03)]">
+<div class="flex flex-col flex-1 overflow-y-auto">
+<!-- Academy Branding Header -->
+<div class="h-20 px-6 flex items-center gap-3.5 border-b border-[#F0F4FA]">
+<img alt="Lotus Academy Logo" class="w-11 h-11 object-contain rounded-xl shadow-xs transition-transform hover:scale-105 duration-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz_fgiakz4LMvWdJEoojYHR7tHkKk9MeZPcuQJIvtG7PGbSveoUlH46Hdb_YsTHD8AKspPQVRLJa6tgPMu3RvMpWFbdR49dlx_8GalHO4cLRQaRDIl2EmySJCuUFK5KSpGW6QPZX-DwIEIxlhOLTX-OP2efijSDxUv74n7o5PPv8mO55-Y7E3VmHea_-phvl4TI4mUj7TbYfKhl5RmxhfHc5GewSHnXhqB8anRHFq1fc3iSj7UNUSN7KKnrP16GlXAVw"/>
+<div class="flex flex-col">
+<span class="font-bold text-[17px] tracking-tight text-primary leading-snug">Lotus Academy</span>
+<span class="text-[10px] font-semibold text-secondary uppercase tracking-widest">Language Institute</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="px-4 py-6">
+<nav class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-150 font-medium text-sm group" href="#">
+<span class="material-symbols-outlined text-xl text-outline group-hover:text-primary transition-colors">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-150 font-medium text-sm group" href="#">
+<span class="material-symbols-outlined text-xl text-outline group-hover:text-primary transition-colors">menu_book</span>
+<span>My Courses</span>
+</a>
+<!-- ACTIVE: Live Classes -->
+<a aria-current="page" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-primary-container text-white font-semibold text-sm shadow-sm relative overflow-hidden group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-xl text-secondary">sensors</span>
+<span>Live Classes</span>
+</div>
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-150 font-medium text-sm group" href="#">
+<span class="material-symbols-outlined text-xl text-outline group-hover:text-primary transition-colors">assignment</span>
+<span>Assignments</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-150 font-medium text-sm group" href="#">
+<span class="material-symbols-outlined text-xl text-outline group-hover:text-primary transition-colors">bar_chart</span>
+<span>Attendance &amp; Grades</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-150 font-medium text-sm group" href="#">
+<span class="material-symbols-outlined text-xl text-outline group-hover:text-primary transition-colors">calendar_today</span>
+<span>Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-150 font-medium text-sm group" href="#">
+<span class="material-symbols-outlined text-xl text-outline group-hover:text-primary transition-colors">folder_shared</span>
+<span>Resources</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-150 font-medium text-sm group" href="#">
+<span class="material-symbols-outlined text-xl text-outline group-hover:text-primary transition-colors">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+</div>
+<!-- Attendance Mini Goal Card -->
+<div class="p-4 border-t border-[#F0F4FA]">
+<div class="bg-surface-container-low p-3.5 rounded-2xl border border-[#DCE9FF]">
+<div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+<span class="text-on-surface">Weekly Study Goal</span>
+<span class="text-secondary font-bold">82%</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mb-2">16.4 of 20 hours completed</p>
+<div class="w-full bg-[#D8E6FC] h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-500" style="width: 82%"></div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main View Area -->
+<div class="pl-64 flex-1 flex flex-col min-w-0">
+<!-- Top Navigation Bar -->
+<header class="h-20 bg-white/85 backdrop-blur-md sticky top-0 z-40 px-8 flex items-center justify-between border-b border-[#E8EFFB]">
+<!-- Clean Search Field -->
+<div class="relative w-80 lg:w-96">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low hover:bg-[#E5EEFF] focus:bg-white text-xs md:text-sm text-on-surface rounded-xl border border-transparent focus:border-primary-container outline-none transition-all placeholder:text-outline/70 shadow-2xs" placeholder="Search live classes, lectures, faculty..." type="text"/>
+</div>
+<!-- User & Quick Status Pill -->
+<div class="flex items-center gap-5">
+<!-- Live System Ready Badge -->
+<div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low text-xs font-medium text-primary border border-[#DCE9FF]">
+<span class="w-2 h-2 rounded-full bg-emerald-500 dot-flash"></span>
+<span>Zoom v6.0 Connected</span>
+</div>
+<button class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary ring-2 ring-white"></span>
+</button>
+<div class="h-7 w-px bg-[#E2E8F4]"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<div class="text-xs font-bold text-primary">Dinesh Silva</div>
+<div class="text-[11px] text-secondary font-medium">German Intensive • A1-B2</div>
+</div>
+<img alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-secondary/20" src="https://lh3.googleusercontent.com/aida/AEtjO1UbP7RwCx1WTxUru4h5g89xEYHV-HGAuAhd_ojVHihFuJTL0oecjyQmK0NA03dXH1sEhEvhF4-ap2p6RulmJql5DiE76U3shLqIomd70tOby6Mk1Jc7UZhtJIZm13BBM6aElEzg26Zu8Zl-bw1P1RqrI2Jmuqah8mmk4P-bMqDb-h774T4SfrA-mWkvySZ-NHiY23BzLDg4y2aB2pKYkOfTh-N_0M0zgqdB04lq9H9FBDWOq28mr4aJNXIklBsjtl-qCIvoT8h3uQ"/>
+</div>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="p-8 max-w-7xl mx-auto w-full space-y-7 animate-card-in">
+<!-- Page Header: Minimalist & Clean -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h1 class="text-2xl lg:text-3xl font-extrabold text-primary tracking-tight">Live Classes &amp; Virtual Labs</h1>
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide bg-secondary/10 text-secondary border border-secondary/20">
+              Interactive Zoom
+            </span>
+</div>
+<p class="text-sm text-on-surface-variant max-w-2xl leading-relaxed">
+            Join your live German cohort lectures, clinical discussion rooms, and faculty office hours.
+          </p>
+</div>
+<!-- Telemetry & Diagnostic Quick Button -->
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#DCE9FF] hover:border-secondary hover:text-secondary text-primary text-xs font-semibold transition-all shadow-xs group" onclick="runQuickDiagnostics()">
+<span class="material-symbols-outlined text-base text-secondary group-hover:rotate-45 transition-transform duration-300">tune</span>
+<span id="quick-diag-text">Test Hardware &amp; Latency</span>
+<span class="text-xs px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono font-medium">18ms</span>
+</button>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- 1. HERO SPOTLIGHT CARD: UPCOMING LIVE SESSION -->
+<!-- ============================================== -->
+<section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#131D3A] via-[#1C284E] to-[#122347] text-white p-7 lg:p-9 shadow-[0_12px_36px_rgba(20,35,78,0.18)] transition-all hover:shadow-[0_16px_44px_rgba(20,35,78,0.24)]">
+<!-- Subtle Decorative Ambient Light Glowing -->
+<div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-secondary/20 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-16 -bottom-16 w-72 h-72 rounded-full bg-blue-500/15 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-8">
+<!-- Session Core Details -->
+<div class="space-y-4 max-w-3xl">
+<!-- Starting indicator pill with animated countdown -->
+<div class="flex flex-wrap items-center gap-2.5">
+<div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-secondary text-white text-xs font-bold tracking-wide shadow-xs pulse-indicator">
+<span class="w-2 h-2 rounded-full bg-white dot-flash"></span>
+<span>STARTING IN <span id="countdown-ticker">24:45</span></span>
+</div>
+<span class="text-xs font-medium px-3 py-1 rounded-full bg-white/10 text-blue-100 backdrop-blur-sm">
+                4:30 PM SLST • Module 06
+              </span>
+<span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/20">
+                Attendance Tracked
+              </span>
+</div>
+<!-- Title & Compact Description -->
+<div>
+<h2 class="text-xl lg:text-2xl font-bold tracking-tight text-white mb-2 leading-snug">
+                German Intensive Core: Akkusativ vs. Dativ Prepositions in Clinical Practice
+              </h2>
+<p class="text-blue-100/80 text-sm leading-relaxed max-w-2xl font-normal">
+                Dissect two-way Wechselpräpositionen used during patient handover and medicine distribution at Charité-Partner hospitals.
+              </p>
+</div>
+<!-- Instructor Avatar & Quick Zoom Credentials -->
+<div class="flex flex-wrap items-center gap-5 pt-2">
+<div class="flex items-center gap-3">
+<img alt="Herr Lukas Weber" class="w-10 h-10 rounded-full object-cover border-2 border-white/20 shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_yI9PiyEzvnOAOHOyZapaZQBHt-vL_64Usx-HJ8gOzjnXELhEl_LzkjPM7g4VKIksZNlcG-WExey46iWwF7r_ecidELboBluaDUPs6AZ6ASxZuYY-lVFZ1YWQQzZi6KfzLGnSfRgsDHleGLY3r_geP_oqTsKkYNpDc71e1X1xDLKBb222LZ9gG0HS6U8kMZD40jYz-GJlvWCbpw8jHVhjReQ8qsYvUZNgFV-ZHGdROcBMU-kO3n0E"/>
+<div>
+<div class="text-sm font-semibold text-white">Herr Lukas Weber, M.A.</div>
+<div class="text-[11px] text-blue-200/70">Goethe-Zertifikat Lead Examiner</div>
+</div>
+</div>
+<div class="hidden sm:block h-6 w-px bg-white/15"></div>
+<!-- Compact Access Room Badge -->
+<div class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-lg backdrop-blur-xs text-xs font-mono text-blue-100">
+<span>Room 03</span>
+<span class="text-white/40">•</span>
+<span>ID: 849 2039 1192</span>
+<button class="ml-1 px-1.5 py-0.5 rounded bg-white/15 hover:bg-secondary text-white text-[10px] font-sans font-medium transition-all" id="passcode-btn" onclick="copyPasscode()" title="Click to copy passcode">
+                  Passcode: LOTUS25
+                </button>
+</div>
+</div>
+</div>
+<!-- Hero Action CTAs -->
+<div class="flex flex-col sm:flex-row xl:flex-col gap-3 min-w-[210px] xl:w-56 shrink-0">
+<a class="relative overflow-hidden group flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-secondary hover:bg-[#c92f70] text-white font-bold text-sm shadow-[0_8px_20px_rgba(222,58,128,0.35)] transition-all duration-200 transform hover:-translate-y-0.5 active:scale-98" href="https://zoom.us" target="_blank">
+<span class="material-symbols-outlined text-lg">videocam</span>
+<span>Join Zoom Meeting</span>
+</a>
+<a class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold backdrop-blur-md transition-all hover:text-white" href="https://zoom.us" target="_blank">
+<span class="material-symbols-outlined text-base">open_in_browser</span>
+<span>Web Browser Client</span>
+</a>
+<button class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-blue-200 hover:text-white text-xs font-semibold transition-all" onclick="showToast('Lesson Handout downloaded (PDF)')">
+<span class="material-symbols-outlined text-base">file_download</span>
+<span>Lesson Handout (PDF)</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ============================================== -->
+<!-- MAIN TWO-COLUMN CONTENT GRID -->
+<!-- ============================================== -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+<!-- LEFT COLUMN (8 COLS): Upcoming Schedule & Class Archive -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Clean Tab Bar Navigation -->
+<div class="flex items-center justify-between border-b border-[#E4ECF7] pb-2">
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-primary text-white shadow-xs transition-all" id="tab-btn-upcoming" onclick="switchTab('upcoming')">
+                Upcoming Classes (3)
+              </button>
+<button class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all" id="tab-btn-recordings" onclick="switchTab('recordings')">
+                Recordings &amp; Transcripts (18)
+              </button>
+</div>
+<div class="hidden sm:flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-base text-outline">schedule</span>
+<span>Sri Lanka (UTC+5:30)</span>
+</div>
+</div>
+<!-- TAB CONTENT 1: UPCOMING SESSIONS -->
+<div class="space-y-3.5 transition-all" id="view-upcoming">
+<!-- Schedule Card 1 -->
+<div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E7EFFC] shadow-[0_2px_8px_rgba(20,30,60,0.03)] hover:shadow-[0_8px_20px_rgba(20,30,60,0.06)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<!-- Clean Date Badge -->
+<div class="w-14 h-14 rounded-xl bg-surface-container-low border border-[#DCE9FF] flex flex-col items-center justify-center shrink-0">
+<span class="text-[10px] font-bold uppercase text-secondary">TOMORROW</span>
+<span class="text-base font-extrabold text-primary leading-tight">10:00</span>
+<span class="text-[9px] text-on-surface-variant font-medium">AM SLST</span>
+</div>
+<!-- Info -->
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2 py-0.5 rounded-md bg-[#EFF4FF] text-primary text-[11px] font-semibold border border-[#DCE9FF]">
+                      Clinical Nursing Track
+                    </span>
+<span class="text-xs text-on-surface-variant font-medium">Zoom Lab 02</span>
+</div>
+<h3 class="text-sm font-bold text-on-surface hover:text-secondary transition-colors cursor-pointer">
+                    Medical Vocabulary Drill: Hospital Ward Handover Protocols
+                  </h3>
+<p class="text-xs text-on-surface-variant line-clamp-1">
+                    Tutor: Frau Anke Klein • Case studies on ISBAR patient handover German syntax.
+                  </p>
+</div>
+</div>
+<!-- Action buttons -->
+<div class="flex items-center gap-2 sm:self-center shrink-0 pt-2 sm:pt-0">
+<button class="px-3 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-primary text-xs font-semibold transition-all" onclick="showToast('Added to your calendar')">
+                  Add to Calendar
+                </button>
+<button class="px-3.5 py-2 rounded-xl bg-primary text-white hover:bg-primary-container text-xs font-bold transition-all shadow-xs flex items-center gap-1.5" onclick="showToast('Entering virtual waiting room...')">
+<span class="material-symbols-outlined text-base">login</span>
+<span>Waiting Room</span>
+</button>
+</div>
+</div>
+<!-- Schedule Card 2 -->
+<div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E7EFFC] shadow-[0_2px_8px_rgba(20,30,60,0.03)] hover:shadow-[0_8px_20px_rgba(20,30,60,0.06)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<!-- Date Badge -->
+<div class="w-14 h-14 rounded-xl bg-surface-container-low border border-[#DCE9FF] flex flex-col items-center justify-center shrink-0">
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">THU, OCT 24</span>
+<span class="text-base font-extrabold text-primary leading-tight">05:00</span>
+<span class="text-[9px] text-on-surface-variant font-medium">PM SLST</span>
+</div>
+<!-- Info -->
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2 py-0.5 rounded-md bg-[#FDF2F7] text-secondary text-[11px] font-semibold border border-[#FAD2E1]">
+                      Phonetics &amp; Audio Lingua
+                    </span>
+<span class="text-xs text-on-surface-variant font-medium">Breakout Rooms</span>
+</div>
+<h3 class="text-sm font-bold text-on-surface hover:text-secondary transition-colors cursor-pointer">
+                    Phonetics Lab: Umlauts (ä, ö, ü) &amp; Glottal Timing Clinic
+                  </h3>
+<p class="text-xs text-on-surface-variant line-clamp-1">
+                    Tutor: Herr Bastian Schiller • 1-on-1 audio pronunciation diagnostics.
+                  </p>
+</div>
+</div>
+<!-- Action buttons -->
+<div class="flex items-center gap-2 sm:self-center shrink-0 pt-2 sm:pt-0">
+<button class="px-3 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-primary text-xs font-semibold transition-all" onclick="showToast('Syllabus PDF opened')">
+                  Syllabus
+                </button>
+<button class="px-3.5 py-2 rounded-xl bg-[#EFF4FF] hover:bg-primary hover:text-white text-primary text-xs font-semibold transition-all flex items-center gap-1.5 border border-[#DCE9FF]" onclick="showToast('Reminder notification scheduled')">
+<span class="material-symbols-outlined text-base">notifications</span>
+<span>Remind Me</span>
+</button>
+</div>
+</div>
+<!-- Schedule Card 3: Milestone Examination -->
+<div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E7EFFC] shadow-[0_2px_8px_rgba(20,30,60,0.03)] hover:shadow-[0_8px_20px_rgba(20,30,60,0.06)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<!-- Date Badge -->
+<div class="w-14 h-14 rounded-xl bg-[#FFF1F2] border border-[#FECDD3] flex flex-col items-center justify-center shrink-0">
+<span class="text-[10px] font-bold uppercase text-rose-600">SAT, OCT 26</span>
+<span class="text-base font-extrabold text-rose-700 leading-tight">09:30</span>
+<span class="text-[9px] text-rose-500 font-medium">AM SLST</span>
+</div>
+<!-- Info -->
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 text-[11px] font-semibold border border-rose-200">
+                      Proctored Exam
+                    </span>
+<span class="text-xs text-on-surface-variant font-medium">CEFR B1 Milestone</span>
+</div>
+<h3 class="text-sm font-bold text-on-surface">
+                    CEFR B1 Mid-Term Live Diagnostic Simulation &amp; Oral Q&amp;A
+                  </h3>
+<p class="text-xs text-on-surface-variant line-clamp-1">
+                    Lotus Examination Board • 180-min proctored live evaluation session.
+                  </p>
+</div>
+</div>
+<!-- Action buttons -->
+<div class="flex items-center gap-2 sm:self-center shrink-0 pt-2 sm:pt-0">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span>Registered (Seat #14)</span>
+</span>
+</div>
+</div>
+</div>
+<!-- TAB CONTENT 2: RECORDINGS (Toggled via JS) -->
+<div class="hidden space-y-3.5" id="view-recordings">
+<div class="bg-white rounded-2xl p-5 border border-[#E7EFFC] shadow-xs flex flex-col sm:flex-row items-center gap-4">
+<div class="relative w-full sm:w-44 h-28 rounded-xl overflow-hidden bg-primary shrink-0 group cursor-pointer" onclick="showToast('Playing recording...')">
+<img alt="German Lesson recording preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPIju5UD00oF6jSbva2GyyitSMmxbJ9gk8MOeUPh2jS2Pb1y0rMwxekCn6R6DwxcBOjZyeKQoxy0jxWrjhinJuPJD3ds8gOeSzmbao831Od0BHtRsiOiwtTOpFIId3PoOjORwUjknxrivFLJKtOXr_tH9mFbcZ23xjX-7eq2uiH4dgSMUgpQFjjm89BuyQiRnw5fj4y4-7iDXG36nJsjYt5V7_PXyXIcWWkTRdUQy_RFTpNhGv-6Gl"/>
+<div class="absolute inset-0 bg-primary/40 flex items-center justify-center">
+<div class="w-9 h-9 rounded-full bg-secondary text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-xl">play_arrow</span>
+</div>
+</div>
+<span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/75 text-white text-[10px] font-mono">1h 25m</span>
+</div>
+<div class="space-y-1.5 flex-1">
+<div class="text-[11px] font-semibold text-secondary">Module 05 • Conducted Oct 22, 2025</div>
+<h4 class="text-sm font-bold text-primary">Modalverben &amp; Sentence Bracket Mechanics (Satzklammer)</h4>
+<p class="text-xs text-on-surface-variant">Includes AI-synced German/English transcripts and chalkboard notes.</p>
+<div class="flex items-center gap-2 pt-1">
+<button class="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold flex items-center gap-1" onclick="showToast('Opening Video Player')">
+<span class="material-symbols-outlined text-sm">play_circle</span>
+<span>Watch</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary text-xs font-semibold flex items-center gap-1" onclick="showToast('Opening Transcript')">
+<span class="material-symbols-outlined text-sm">subtitles</span>
+<span>Transcript</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Help Card: Attendance Sponsor Rule -->
+<div class="bg-gradient-to-r from-surface-container-low to-white rounded-2xl p-4 border border-[#DCE9FF] flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-white text-primary flex items-center justify-center shadow-2xs">
+<span class="material-symbols-outlined text-xl text-primary">verified</span>
+</div>
+<div>
+<div class="text-xs font-bold text-primary">Live Class Attendance: 92.4% (Passing)</div>
+<div class="text-[11px] text-on-surface-variant">Lotus sponsorship requires at least 80% active Zoom participation.</div>
+</div>
+</div>
+<div class="w-32 hidden sm:block">
+<div class="w-full bg-[#DCE9FF] h-2 rounded-full overflow-hidden">
+<div class="bg-emerald-600 h-full rounded-full" style="width: 92.4%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN (4 COLS): Zoom Tech Support & Hardware Tester -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Interactive Mic & Speaker Tester Widget -->
+<div class="bg-white rounded-2xl p-5 border border-[#E7EFFC] shadow-[0_2px_8px_rgba(20,30,60,0.03)] space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">graphic_eq</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-primary">Audio &amp; Mic Checker</h3>
+<p class="text-[11px] text-on-surface-variant">Check equipment before lecture starts</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200" id="test-status-badge">
+                Ready
+              </span>
+</div>
+<!-- Dynamic Sound Wave Visualizer Box -->
+<div class="bg-[#F8FAFD] border border-[#E4EDFA] rounded-xl p-3.5 flex flex-col items-center justify-center space-y-2.5 min-h-[90px]">
+<!-- Sound wave equalizer bars -->
+<div class="flex items-center justify-center gap-1.5 h-8" id="audio-wave-container">
+<span class="w-1.5 bg-[#CBD8F0] rounded-full wave-bar" style="height: 8px;"></span>
+<span class="w-1.5 bg-[#CBD8F0] rounded-full wave-bar" style="height: 14px;"></span>
+<span class="w-1.5 bg-[#CBD8F0] rounded-full wave-bar" style="height: 20px;"></span>
+<span class="w-1.5 bg-[#CBD8F0] rounded-full wave-bar" style="height: 26px;"></span>
+<span class="w-1.5 bg-[#CBD8F0] rounded-full wave-bar" style="height: 16px;"></span>
+<span class="w-1.5 bg-[#CBD8F0] rounded-full wave-bar" style="height: 22px;"></span>
+<span class="w-1.5 bg-[#CBD8F0] rounded-full wave-bar" style="height: 12px;"></span>
+<span class="w-1.5 bg-[#CBD8F0] rounded-full wave-bar" style="height: 6px;"></span>
+</div>
+<div class="text-[11px] font-medium text-on-surface-variant flex items-center gap-1.5" id="tester-status-message">
+<span class="material-symbols-outlined text-sm text-emerald-600">check_circle</span>
+<span>Microphone &amp; Audio: Realtek HD (48 kHz)</span>
+</div>
+</div>
+<!-- Tester Trigger CTA -->
+<button class="w-full py-2.5 px-4 rounded-xl bg-surface-container-low hover:bg-surface-container text-primary text-xs font-bold transition-all flex items-center justify-center gap-2 border border-[#DCE9FF]" id="test-audio-btn" onclick="startAudioTest()">
+<span class="material-symbols-outlined text-base">mic</span>
+<span id="test-audio-btn-label">Test Mic &amp; Speaker</span>
+</button>
+</div>
+<!-- Direct Technical Support Card -->
+<div class="bg-white rounded-2xl p-5 border border-[#E7EFFC] shadow-[0_2px_8px_rgba(20,30,60,0.03)] space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">support_agent</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-primary">Zoom Helpdesk Support</h3>
+<p class="text-[11px] text-on-surface-variant">Live technician assistance during class</p>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+              Having issues connecting, mic echo, or need Zoom passcode help? Our LMS coordinator is directly available on WhatsApp.
+            </p>
+<div class="p-3 bg-[#F8FAFD] rounded-xl border border-[#E4EDFA] space-y-1">
+<div class="text-[11px] font-semibold text-primary">LMS Support Coordinator</div>
+<div class="text-xs text-on-surface-variant font-medium">Mr. Kanishka Perera • Aluthgama Center</div>
+</div>
+<!-- WhatsApp Action Button -->
+<a class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold shadow-xs transition-all flex items-center justify-center gap-2 transform active:scale-98" href="https://wa.me/94775656700" target="_blank">
+<span class="material-symbols-outlined text-base">chat</span>
+<span>WhatsApp: +94 77 565 6700</span>
+</a>
+</div>
+<!-- Student Zoom Etiquette Reminder (Simplified) -->
+<div class="bg-surface-container-low rounded-2xl p-5 border border-[#DCE9FF] space-y-3">
+<div class="text-xs font-bold text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-secondary">verified_user</span>
+<span>Student Zoom Guidelines</span>
+</div>
+<ul class="text-xs text-on-surface-variant space-y-2">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-sm text-secondary shrink-0 mt-0.5">badge</span>
+<span>Zoom name: <code class="font-mono text-primary font-semibold">Dinesh Silva (LA-8841)</code></span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-sm text-secondary shrink-0 mt-0.5">videocam</span>
+<span>Webcam enabled for clinical drills</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-sm text-secondary shrink-0 mt-0.5">mic_off</span>
+<span>Mute on entry • Use Raise Hand to speak</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Toast Notification element -->
+<div class="fixed bottom-6 right-6 z-50 bg-primary text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2" id="toast">
+<span class="material-symbols-outlined text-base text-secondary">check_circle</span>
+<span id="toast-message">Notification</span>
+</div>
+<!-- Interactive JavaScript Logic -->
+<script>
+    // Tab Switcher
+    function switchTab(tabKey) {
+      const btnUpcoming = document.getElementById('tab-btn-upcoming');
+      const btnRecordings = document.getElementById('tab-btn-recordings');
+      const viewUpcoming = document.getElementById('view-upcoming');
+      const viewRecordings = document.getElementById('view-recordings');
+
+      if (tabKey === 'upcoming') {
+        btnUpcoming.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-primary text-white shadow-xs transition-all';
+        btnRecordings.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all';
+        viewUpcoming.classList.remove('hidden');
+        viewRecordings.classList.add('hidden');
+      } else {
+        btnRecordings.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-primary text-white shadow-xs transition-all';
+        btnUpcoming.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all';
+        viewRecordings.classList.remove('hidden');
+        viewUpcoming.classList.add('hidden');
+      }
+    }
+
+    // Interactive Mic & Speaker Testing
+    let isTesting = false;
+    function startAudioTest() {
+      if (isTesting) return;
+      isTesting = true;
+
+      const btn = document.getElementById('test-audio-btn');
+      const label = document.getElementById('test-audio-btn-label');
+      const statusBadge = document.getElementById('test-status-badge');
+      const statusMsg = document.getElementById('tester-status-message');
+      const waveBars = document.querySelectorAll('.wave-bar');
+
+      // Visual state: active test
+      label.innerText = 'Listening to Mic...';
+      btn.classList.add('bg-[#E5EEFF]', 'border-secondary');
+      statusBadge.innerText = 'Testing...';
+      statusBadge.className = 'px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[10px] font-bold border border-amber-200';
+      
+      // Color wave bars actively
+      waveBars.forEach(bar => {
+        bar.style.backgroundColor = '#DE3A80';
+      });
+
+      statusMsg.innerHTML = '<span class="material-symbols-outlined text-sm text-secondary animate-spin">refresh</span><span>Detecting vocal frequencies... Speak now</span>';
+
+      setTimeout(() => {
+        // Complete test with success
+        isTesting = false;
+        label.innerText = 'Re-test Hardware';
+        btn.classList.remove('bg-[#E5EEFF]', 'border-secondary');
+        statusBadge.innerText = 'Optimal (100%)';
+        statusBadge.className = 'px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200';
+
+        waveBars.forEach(bar => {
+          bar.style.backgroundColor = '#00875A';
+        });
+
+        statusMsg.innerHTML = '<span class="material-symbols-outlined text-sm text-emerald-600">check_circle</span><span class="text-emerald-800 font-semibold">Crystal clear audio! Speaker & mic verified</span>';
+        showToast('Microphone test passed successfully!');
+      }, 2400);
+    }
+
+    // Quick Diagnostics runner
+    function runQuickDiagnostics() {
+      const txt = document.getElementById('quick-diag-text');
+      txt.innerText = 'Pinging Edge Server...';
+      setTimeout(() => {
+        txt.innerText = 'System 100% Ready';
+        showToast('Zoom edge connection: 18ms latency (Excellent)');
+        setTimeout(() => {
+          txt.innerText = 'Test Hardware & Latency';
+        }, 3000);
+      }, 900);
+    }
+
+    // Passcode Copy Helper
+    function copyPasscode() {
+      navigator.clipboard.writeText('LOTUS25');
+      const btn = document.getElementById('passcode-btn');
+      btn.innerText = 'COPIED!';
+      btn.classList.add('bg-secondary');
+      setTimeout(() => {
+        btn.innerText = 'Passcode: LOTUS25';
+        btn.classList.remove('bg-secondary');
+      }, 2000);
+      showToast('Zoom Passcode "LOTUS25" copied to clipboard');
+    }
+
+    // Dynamic Live Countdown Ticker
+    let totalSeconds = 24 * 60 + 45; // 24m 45s
+    const countdownEl = document.getElementById('countdown-ticker');
+    if (countdownEl) {
+      setInterval(() => {
+        if (totalSeconds > 0) {
+          totalSeconds--;
+          const m = Math.floor(totalSeconds / 60);
+          const s = totalSeconds % 60;
+          countdownEl.innerText = `${m}m ${s < 10 ? '0' : ''}${s}s`;
+        }
+      }, 1000);
+    }
+
+    // Simple Toast Notification
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.innerText = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+  </script>
+</body></html>

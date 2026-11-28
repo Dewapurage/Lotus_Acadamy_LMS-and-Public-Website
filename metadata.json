@@ -1,0 +1,6 @@
+{
+  "name": "Lotus Academy LMS & Language School",
+  "description": "Official accredited international language school website and comprehensive learning management system for Lotus Academy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

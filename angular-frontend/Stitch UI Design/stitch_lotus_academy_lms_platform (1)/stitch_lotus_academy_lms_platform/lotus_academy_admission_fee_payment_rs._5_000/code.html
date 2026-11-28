@@ -1,0 +1,536 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-container": "#5d002e", "surface-container": "#e5eeff", "surface-bright": "#f8f9ff", "on-secondary": "#ffffff", "secondary-fixed-dim": "#ffb1c8", "on-tertiary-fixed-variant": "#005227", "on-error": "#ffffff", "secondary": "#b61362", "tertiary-fixed": "#8ff9aa", "on-surface": "#0b1c30", "on-surface-variant": "#45464e", "on-background": "#0b1c30", "surface-container-lowest": "#ffffff", "inverse-on-surface": "#eaf1ff", "outline": "#76767f", "on-secondary-fixed": "#3e001d", "inverse-primary": "#b9c5f4", "error-container": "#ffdad6", "tertiary-fixed-dim": "#73dc90", "on-primary-fixed": "#0c193f", "surface-dim": "#cbdbf5", "surface": "#f8f9ff", "surface-container-low": "#eff4ff", "surface-variant": "#d3e4fe", "on-tertiary-container": "#3aa45f", "error": "#ba1a1a", "secondary-container": "#fd5398", "primary-fixed": "#dce1ff", "surface-container-highest": "#d3e4fe", "tertiary": "#001b08", "on-tertiary-fixed": "#00210c", "outline-variant": "#c6c6cf", "surface-container-high": "#dce9ff", "on-primary": "#ffffff", "background": "#f8f9ff", "on-tertiary": "#ffffff", "surface-tint": "#515d86", "on-primary-fixed-variant": "#39456d", "primary": "#051339", "primary-container": "#1c284e", "inverse-surface": "#213145", "on-primary-container": "#8490bc", "secondary-fixed": "#ffd9e2", "on-secondary-fixed-variant": "#8e004a", "tertiary-container": "#003215", "on-error-container": "#93000a", "primary-fixed-dim": "#b9c5f4" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-mobile": "1rem", "margin-mobile": "1rem", "space-sm": "0.5rem", "space-xl": "2.5rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "margin": "2rem", "gutter": "1.5rem", "space-md": "1rem" }, "fontFamily": { "label-lg": ["Plus Jakarta Sans"], "title-sm": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"] }, "fontSize": { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "title-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }] } } } };</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(20,30,60,0.06)]"><div class="h-20 w-full px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1UbP7RwCx1WTxUru4h5g89xEYHV-HGAuAhd_ojVHihFuJTL0oecjyQmK0NA03dXH1sEhEvhF4-ap2p6RulmJql5DiE76U3shLqIomd70tOby6Mk1Jc7UZhtJIZm13BBM6aElEzg26Zu8Zl-bw1P1RqrI2Jmuqah8mmk4P-bMqDb-h774T4SfrA-mWkvySZ-NHiY23BzLDg4y2aB2pKYkOfTh-N_0M0zgqdB04lq9H9FBDWOq28mr4aJNXIklBsjtl-qCIvoT8h3uQ"><div class="flex flex-col"><span class="font-title-sm text-title-sm text-primary tracking-tight">Lotus Academy of Languages</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Admissions &amp; Bursar Office</span></div></div><div class="hidden xl:flex items-center gap-space-md bg-surface-container-low px-space-md py-space-xs rounded-full shadow-[0_1px_4px_rgba(20,30,60,0.03)]"><div class="flex items-center gap-space-xs"><span class="w-5 h-5 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm">✓</span><span class="font-label-md text-label-md text-primary font-bold">1. Registration</span></div><span class="material-symbols-outlined text-outline-variant text-[16px]">chevron_right</span><div class="flex items-center gap-space-xs"><span class="w-5 h-5 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-sm text-label-sm">2</span><span class="font-label-md text-label-md text-secondary font-bold">2. Admission Payment</span></div><span class="material-symbols-outlined text-outline-variant text-[16px]">chevron_right</span><div class="flex items-center gap-space-xs"><span class="w-5 h-5 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm">3</span><span class="font-label-md text-label-md text-on-surface-variant">3. LMS Activation</span></div></div><nav class="hidden lg:flex items-center gap-space-sm" data-active-classes="bg-primary-container text-on-primary font-bold rounded-lg"><a class="px-space-md py-space-xs text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="registration-profile" href="#">Profile</a><a aria-current="page" class="px-space-md py-space-xs transition-colors bg-primary-container text-on-primary font-bold rounded-lg" data-path="admission-payment" href="#">Tuition Payment</a><a class="px-space-md py-space-xs text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="curriculum-review" href="#">Course Syllabus</a><a class="px-space-md py-space-xs text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="academic-support" href="#">Helpdesk</a></nav><div class="flex items-center gap-space-md"><div class="hidden sm:flex flex-col text-right"><span class="font-label-sm text-label-sm text-secondary font-bold flex items-center justify-end gap-space-xs"><span class="material-symbols-outlined text-[14px]">support_agent</span> Registrar Hotline</span><span class="font-title-sm text-title-sm text-primary font-bold">+1 (800) 582-7233</span></div><a class="p-space-xs rounded-full bg-surface-container-high text-primary hover:bg-surface-container transition-colors" href="#" title="Bursar Inquiries"><span class="material-symbols-outlined text-[20px]">help_outline</span></a></div></div></header><main class="w-full pt-20 bg-background"><div class="flex flex-col w-full">
+<!-- Top Notification & Bursar Notice Banner -->
+<section class="w-full px-margin py-space-md">
+<div class="w-full bg-surface-container-low rounded-xl p-space-md shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-start md:items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-space-xs mb-0.5">
+<span class="font-label-sm text-label-sm bg-primary-container text-on-primary px-space-xs py-0.5 rounded uppercase tracking-wider">Docket Logged</span>
+<span class="font-title-sm text-title-sm text-primary font-bold">Registration Docket #LA-2025-0941</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">(March 2025 Intake)</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Candidate registration profile authenticated. Settle the one-time, non-refundable Admission &amp; Registration Fee of <strong class="text-primary font-bold">LKR 5,000</strong> to guarantee cohort seat allocation and release LMS portal credentials.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0 self-start md:self-auto">
+<span class="inline-flex items-center gap-space-xs font-label-md text-label-md text-secondary bg-surface-container px-space-md py-space-xs rounded-full font-bold">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Seat Reserved: 47h 58m
+        </span>
+</div>
+</div>
+</section>
+<!-- Main Financial Workplace: 2-Column Desktop Grid -->
+<section class="w-full px-margin pb-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- LEFT COLUMN: Bursary Invoice, Institutional Accounts & Guarantee (5 Cols) -->
+<aside class="lg:col-span-5 flex flex-col gap-gutter">
+<!-- Fee Invoice & Allocation Summary Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg flex flex-col relative overflow-hidden">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-bold">Bursar Docket Ledger</span>
+<h2 class="font-title-md text-title-md text-primary font-bold">Fee Invoice &amp; Allocation Summary</h2>
+</div>
+<span class="font-label-sm text-label-sm px-space-sm py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-bold tracking-tight">INV-LOTUS-2025-9418</span>
+</div>
+<!-- Candidate & Cohort Profile Snip -->
+<div class="bg-surface-container-low rounded-lg p-space-md mb-space-md flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-on-surface-variant font-body-sm text-body-sm">
+<span>Candidate Name:</span>
+<span class="font-title-sm text-title-sm text-primary font-bold">A. K. Dinesh Silva</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant font-body-sm text-body-sm">
+<span>National ID (NIC):</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">199812345678</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant font-body-sm text-body-sm pt-space-xs">
+<span>Academic Track:</span>
+<span class="font-label-md text-label-md text-secondary font-bold text-right">German (Deutsch) Intensive A1–B2</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant font-body-sm text-body-sm">
+<span>Academy Facility:</span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Aluthgama Academy &amp; Audio Lab</span>
+</div>
+</div>
+<!-- Itemized Line Breakdown -->
+<div class="flex flex-col gap-space-sm mb-space-md">
+<div class="flex items-center justify-between text-body-md font-body-md text-on-surface-variant">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">domain_verification</span>
+<span>One-Time Institutional Admission Fee</span>
+</div>
+<span class="font-title-sm text-title-sm text-primary font-semibold">Rs. 3,500.00</span>
+</div>
+<div class="flex items-center justify-between text-body-md font-body-md text-on-surface-variant">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">graphic_eq</span>
+<span>CEFR Diagnostic Rubric &amp; Audio Lab Registry</span>
+</div>
+<span class="font-title-sm text-title-sm text-primary font-semibold">Rs. 1,000.00</span>
+</div>
+<div class="flex items-center justify-between text-body-md font-body-md text-on-surface-variant">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">badge</span>
+<span>Student Smart-ID &amp; Cloud LMS Portal License</span>
+</div>
+<span class="font-title-sm text-title-sm text-primary font-semibold">Rs. 500.00</span>
+</div>
+</div>
+<!-- Grand Total Highlight Box -->
+<div class="bg-primary-container text-on-primary rounded-xl p-space-md flex items-center justify-between shadow-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-primary-container uppercase font-bold tracking-wider">Total Matriculation Payable</span>
+<span class="font-label-md text-label-md text-inverse-primary">Immediate Clearance Required</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-title-sm text-title-sm text-secondary-container font-bold">LKR</span>
+<span class="font-display-lg text-display-lg text-on-primary font-extrabold tracking-tight">5,000</span>
+</div>
+</div>
+</div>
+<!-- Institutional Corporate Bank Accounts for Manual Reference -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-primary font-bold">Corporate Deposit &amp; Wire Accounts</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Official clearing conduits for direct branch or internet settlement</p>
+</div>
+</div>
+<div class="space-y-space-sm">
+<!-- Bank of Ceylon (BOC) -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-xs">
+<div class="flex justify-between items-center">
+<span class="font-title-sm text-title-sm text-primary font-bold">Bank of Ceylon (BOC)</span>
+<span class="font-label-sm text-label-sm bg-surface-container px-space-xs py-0.5 rounded text-primary font-bold">SWIFT: BOCELKLX</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs text-body-sm font-body-sm mt-1">
+<div>
+<span class="text-on-surface-variant block font-label-sm text-label-sm">Account Number:</span>
+<span class="font-title-sm text-title-sm text-primary font-bold tracking-wider">892019482</span>
+</div>
+<div>
+<span class="text-on-surface-variant block font-label-sm text-label-sm">Branch &amp; Code:</span>
+<span class="text-on-surface font-semibold">Aluthgama Branch (001)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Beneficiary: <strong class="text-on-surface">Lotus Academy of Languages (Pvt) Ltd</strong></span>
+</div>
+<!-- Commercial Bank of Ceylon -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-xs">
+<div class="flex justify-between items-center">
+<span class="font-title-sm text-title-sm text-primary font-bold">Commercial Bank of Ceylon</span>
+<span class="font-label-sm text-label-sm bg-surface-container px-space-xs py-0.5 rounded text-primary font-bold">SWIFT: CCEYLKLX</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs text-body-sm font-body-sm mt-1">
+<div>
+<span class="text-on-surface-variant block font-label-sm text-label-sm">Account Number:</span>
+<span class="font-title-sm text-title-sm text-primary font-bold tracking-wider">1002948201</span>
+</div>
+<div>
+<span class="text-on-surface-variant block font-label-sm text-label-sm">Branch &amp; Code:</span>
+<span class="text-on-surface font-semibold">Aluthgama Branch (014)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Beneficiary: <strong class="text-on-surface">Lotus Academy of Languages (Pvt) Ltd</strong></span>
+</div>
+</div>
+<!-- Mandatory Reference Warning Box -->
+<div class="bg-secondary/5 rounded-lg p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">priority_high</span>
+<div class="text-body-sm font-body-sm text-on-secondary-container">
+<strong class="font-bold block text-secondary">Mandatory Transaction Narration:</strong>
+              You MUST input candidate NIC (<span class="font-mono font-bold">199812345678</span>) or Docket Number (<span class="font-mono font-bold">LA-2025-0941</span>) into the payment remarks/narration. Deposits with unlisted narratives incur bursar audit holds.
+            </div>
+</div>
+</div>
+<!-- Security, Desk Contact & Guarantee Badges -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-md text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]">encrypted</span>
+<span>256-Bit TLS Bank-Grade Institutional Encryption Protocol</span>
+</div>
+<div class="flex items-center gap-space-md text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]">mark_email_read</span>
+<span>Instant Digital Bursar Receipt &amp; Tax Stamped PDF via SMS/Email</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-space-xs mt-1">
+<span class="font-label-sm text-label-sm text-primary font-bold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">contact_support</span> Bursary Inquiries Desk
+            </span>
+<div class="flex flex-wrap items-center justify-between font-label-md text-label-md text-on-surface-variant pt-1">
+<span>Email: <a class="text-secondary font-semibold hover:underline" href="mailto:bursar@lotusacademy.lk">bursar@lotusacademy.lk</a></span>
+<span>Hotline: <strong class="text-on-surface">+94 11 234 5678</strong></span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">WhatsApp Verification Desk: <strong class="text-primary">+94 77 565 6700</strong></span>
+</div>
+</div>
+</aside>
+<!-- RIGHT COLUMN: Payment Methods Suite & Gateway Interaction (7 Cols) -->
+<main class="lg:col-span-7 flex flex-col gap-gutter">
+<!-- Payment Mode Controller Header Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg flex flex-col">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Step 2 of 3</span>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">Select Settlement Method</h1>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-sm py-1 rounded-full text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></span>
+              Gateway Status: Operational
+            </div>
+</div>
+<!-- Method Switcher Tab Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm mb-space-lg" id="payment-tabs-container">
+<!-- Tab 1: Instant Gateway -->
+<button class="p-space-md rounded-xl text-left transition-all duration-200 flex flex-col justify-between bg-primary-container text-on-primary shadow-md" id="tab-btn-online" onclick="switchPaymentTab('online')" type="button">
+<div class="flex justify-between items-start mb-space-sm">
+<span class="material-symbols-outlined text-[26px]">credit_card</span>
+<span class="font-label-sm text-label-sm bg-secondary px-space-xs py-0.5 rounded text-on-secondary font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">bolt</span> Instant
+                </span>
+</div>
+<div>
+<span class="font-title-sm text-title-sm font-bold block leading-tight">Card / LankaQR</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Gateway Clearance</span>
+</div>
+</button>
+<!-- Tab 2: Bank Transfer (Receipt PDF) -->
+<button class="p-space-md rounded-xl text-left transition-all duration-200 flex flex-col justify-between bg-surface-container-low text-on-surface hover:bg-surface-container" id="tab-btn-transfer" onclick="switchPaymentTab('transfer')" type="button">
+<div class="flex justify-between items-start mb-space-sm">
+<span class="material-symbols-outlined text-[26px] text-primary">account_balance</span>
+<span class="font-label-sm text-label-sm bg-surface-variant px-space-xs py-0.5 rounded text-on-surface-variant font-semibold">1-2 hrs</span>
+</div>
+<div>
+<span class="font-title-sm text-title-sm font-bold block leading-tight text-primary">Bank Transfer</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">PDF Receipt Upload</span>
+</div>
+</button>
+<!-- Tab 3: Cash Deposit Slip Scan -->
+<button class="p-space-md rounded-xl text-left transition-all duration-200 flex flex-col justify-between bg-surface-container-low text-on-surface hover:bg-surface-container" id="tab-btn-deposit" onclick="switchPaymentTab('deposit')" type="button">
+<div class="flex justify-between items-start mb-space-sm">
+<span class="material-symbols-outlined text-[26px] text-primary">receipt_long</span>
+<span class="font-label-sm text-label-sm bg-surface-variant px-space-xs py-0.5 rounded text-on-surface-variant font-semibold">Manual Audit</span>
+</div>
+<div>
+<span class="font-title-sm text-title-sm font-bold block leading-tight text-primary">Deposit Slip</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Branch Slip Scan / CDM</span>
+</div>
+</button>
+</div>
+<!-- TAB PANEL 1: Online Transfer / Card / Gateway (Instant) -->
+<div class="flex flex-col gap-space-lg" id="panel-online">
+<!-- Accepted Networks Strip -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low rounded-lg p-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase">Accepted Gateways:</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-space-xs py-0.5 bg-surface-container-lowest rounded font-label-sm text-label-sm font-extrabold text-primary shadow-xs">VISA</span>
+<span class="px-space-xs py-0.5 bg-surface-container-lowest rounded font-label-sm text-label-sm font-extrabold text-secondary shadow-xs">Mastercard</span>
+<span class="px-space-xs py-0.5 bg-surface-container-lowest rounded font-label-sm text-label-sm font-bold text-on-surface shadow-xs">LankaPay</span>
+<span class="px-space-xs py-0.5 bg-surface-container-lowest rounded font-label-sm text-label-sm font-bold text-primary shadow-xs">UnionPay</span>
+</div>
+</div>
+<!-- Card Input Form -->
+<form class="space-y-space-md" onsubmit="event.preventDefault(); triggerMockPayment();">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider mb-1">Cardholder Name (as registered)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">person</span>
+<input class="w-full bg-surface-container-low pl-10 pr-4 py-2.5 rounded-lg text-on-surface font-title-sm text-title-sm focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all font-semibold" required="" type="text" value="A. K. Dinesh Silva">
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<label class="block font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider">Debit / Credit Card Number</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px] text-on-tertiary-container">lock</span> 256-Bit SSL
+                  </span>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">credit_card</span>
+<input class="w-full bg-surface-container-low pl-10 pr-12 py-2.5 rounded-lg text-on-surface font-title-sm text-title-sm tracking-wider focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all font-mono" maxlength="19" placeholder="4532 •••• •••• 8841" required="" type="text" value="4532 9012 3847 8841">
+<span class="absolute right-3 top-2.5 px-2 py-0.5 bg-surface-container text-primary font-label-sm text-label-sm rounded font-bold">VISA</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider mb-1">Expiry Date</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">calendar_today</span>
+<input class="w-full bg-surface-container-low pl-10 pr-4 py-2.5 rounded-lg text-on-surface font-title-sm text-title-sm focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all font-mono" maxlength="5" placeholder="MM / YY" required="" type="text" value="08/27">
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<label class="block font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider">CVV / CVC Security</label>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant cursor-pointer" title="3-digit number located on the back of your debit/credit card">help</span>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">security</span>
+<input class="w-full bg-surface-container-low pl-10 pr-4 py-2.5 rounded-lg text-on-surface font-title-sm text-title-sm focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all font-mono tracking-widest" maxlength="4" placeholder="•••" required="" type="password" value="482">
+</div>
+</div>
+</div>
+<!-- Save Card Option -->
+<div class="flex items-center gap-space-sm pt-space-xs">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer" id="save-card-opt" type="checkbox">
+<label class="font-body-sm text-body-sm text-on-surface-variant cursor-pointer" for="save-card-opt">
+                  Securely vault card token for subsequent semester term module charges (Automated CEFR stage exams).
+                </label>
+</div>
+<!-- Quick LankaQR Toggle Accordion -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-lowest p-1 shadow-sm flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[32px]">qr_code_2</span>
+</div>
+<div>
+<span class="font-title-sm text-title-sm text-primary font-bold block">Prefer LankaQR Instant Settlement?</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Compatible with BOC SmartPay, ComBank Q+, FriMi, Genie, &amp; Flash</span>
+</div>
+</div>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container text-primary font-label-md text-label-md font-bold hover:bg-surface-container-high transition-colors shrink-0" onclick="alert('LankaQR Dynamic Code generated for LKR 5,000 against Reference LA-2025-0941. Scan with any central-bank approved banking app.')" type="button">
+                  Generate LankaQR
+                </button>
+</div>
+<!-- Primary Submit Trigger -->
+<div class="pt-space-sm">
+<button class="w-full py-space-md px-space-lg rounded-xl bg-secondary text-on-secondary font-title-sm text-title-sm font-bold shadow-md hover:bg-on-secondary-container transition-all flex items-center justify-center gap-space-sm" id="btn-submit-online" type="submit">
+<span>Pay LKR 5,000 Securely via Gateway</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+<!-- TAB PANEL 2: Bank Transfer (Internet Banking / PDF Receipt) -->
+<div class="hidden flex-col gap-space-lg" id="panel-transfer">
+<div class="bg-surface-container-low rounded-lg p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px] shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Initiate an electronic fund transfer (SLIPS, CEFT, or RTGS) of <strong>LKR 5,000</strong> using your preferred internet banking portal (Commercial Bank, BOC, Sampath Vishwa, HNB, Nations Trust, etc.). Submit the electronic confirmation PDF for verification.
+              </p>
+</div>
+<form class="space-y-space-md" onsubmit="event.preventDefault(); triggerMockUpload('Bank Transfer PDF Confirmation');">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider mb-1">Bank Reference / FT Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">tag</span>
+<input class="w-full bg-surface-container-low pl-10 pr-4 py-2.5 rounded-lg text-on-surface font-title-sm text-title-sm focus:outline-none focus:bg-surface-container-lowest font-mono" placeholder="e.g. FT2508192849" required="" type="text">
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider mb-1">Originating Bank</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">account_balance</span>
+<select class="w-full bg-surface-container-low pl-10 pr-4 py-2.5 rounded-lg text-on-surface font-title-sm text-title-sm focus:outline-none focus:bg-surface-container-lowest" required="">
+<option value="">Select your bank</option>
+<option value="commercial">Commercial Bank of Ceylon</option>
+<option value="boc">Bank of Ceylon (BOC)</option>
+<option value="sampath">Sampath Bank PLC</option>
+<option value="hnb">Hatton National Bank (HNB)</option>
+<option value="seylan">Seylan Bank</option>
+<option value="ntb">Nations Trust Bank / FriMi</option>
+<option value="other">Other Central Bank Regulated Institution</option>
+</select>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider mb-1">Transfer Date</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">event</span>
+<input class="w-full bg-surface-container-low pl-10 pr-4 py-2.5 rounded-lg text-on-surface font-title-sm text-title-sm focus:outline-none focus:bg-surface-container-lowest font-mono" required="" type="date" value="2025-02-28">
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider mb-1">Exact Amount Transferred</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">payments</span>
+<input class="w-full bg-surface-container-low pl-10 pr-4 py-2.5 rounded-lg text-on-surface font-title-sm text-title-sm font-bold bg-opacity-70 cursor-not-allowed" readonly="" type="text" value="LKR 5,000.00">
+</div>
+</div>
+</div>
+<!-- Drag & Drop PDF Dropzone -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider mb-1">E-Receipt PDF Document</label>
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container transition-all group shadow-sm" onclick="document.getElementById('pdf-file-input').click()">
+<input accept="application/pdf" class="hidden" id="pdf-file-input" onchange="handleFileSelected(this, 'pdf-file-name')" type="file">
+<div class="w-14 h-14 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary group-hover:scale-105 transition-transform mb-space-sm shadow-xs">
+<span class="material-symbols-outlined text-[32px]">picture_as_pdf</span>
+</div>
+<span class="font-title-sm text-title-sm text-primary font-bold" id="pdf-file-name">Drop confirmation PDF receipt here or browse</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Official bank generated transaction receipt (.PDF only, maximum 5MB)</span>
+<span class="font-label-sm text-label-sm text-primary bg-surface-container-lowest px-space-sm py-0.5 rounded-full mt-space-sm font-semibold">Strictly PDF Document</span>
+</div>
+</div>
+<div class="pt-space-sm">
+<button class="w-full py-space-md px-space-lg rounded-xl bg-primary-container text-on-primary font-title-sm text-title-sm font-bold shadow-md hover:bg-primary transition-all flex items-center justify-center gap-space-sm" type="submit">
+<span>Submit Transfer Verification &amp; Issue Temporary Receipt</span>
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+</button>
+</div>
+</form>
+</div>
+<!-- TAB PANEL 3: Physical Bank Deposit (Slip Scan Upload) -->
+<div class="hidden flex-col gap-space-lg" id="panel-deposit">
+<div class="bg-surface-container-low rounded-lg p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px] shrink-0 mt-0.5">storefront</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                If you made an over-the-counter cash or cheque deposit at a branch teller or Cash Deposit Machine (CDM), provide the stamped deposit slip details and upload an image or scan of the slip.
+              </p>
+</div>
+<form class="space-y-space-md" onsubmit="event.preventDefault(); triggerMockUpload('Physical Bank Slip Scan');">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider mb-1">Deposit Slip Serial / Teller No</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">receipt</span>
+<input class="w-full bg-surface-container-low pl-10 pr-4 py-2.5 rounded-lg text-on-surface font-title-sm text-title-sm focus:outline-none focus:bg-surface-container-lowest font-mono" placeholder="e.g. SLIP-BOC-849201" required="" type="text">
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider mb-1">Branch Deposited At</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">location_on</span>
+<input class="w-full bg-surface-container-low pl-10 pr-4 py-2.5 rounded-lg text-on-surface font-title-sm text-title-sm focus:outline-none focus:bg-surface-container-lowest" placeholder="e.g. Aluthgama Fort / Kandy City" required="" type="text">
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider mb-1">Deposit Date</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">calendar_month</span>
+<input class="w-full bg-surface-container-low pl-10 pr-4 py-2.5 rounded-lg text-on-surface font-title-sm text-title-sm focus:outline-none focus:bg-surface-container-lowest font-mono" required="" type="date" value="2025-02-28">
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider mb-1">Account Deposited Into</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">domain</span>
+<select class="w-full bg-surface-container-low pl-10 pr-4 py-2.5 rounded-lg text-on-surface font-title-sm text-title-sm focus:outline-none focus:bg-surface-container-lowest" required="">
+<option value="boc">Bank of Ceylon (BOC) - 892019482</option>
+<option value="combank">Commercial Bank of Ceylon - 1002948201</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Drag & Drop Slip Photo / Scan Dropzone -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider mb-1">Bank-Stamped Deposit Slip (Image / Scan)</label>
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container transition-all group shadow-sm" onclick="document.getElementById('slip-file-input').click()">
+<input accept="image/*,.pdf" class="hidden" id="slip-file-input" onchange="handleFileSelected(this, 'slip-file-name')" type="file">
+<div class="w-14 h-14 rounded-full bg-surface-container-lowest flex items-center justify-center text-secondary group-hover:scale-105 transition-transform mb-space-sm shadow-xs">
+<span class="material-symbols-outlined text-[32px]">document_scanner</span>
+</div>
+<span class="font-title-sm text-title-sm text-primary font-bold" id="slip-file-name">Upload stamped deposit slip scan or clear photo</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Ensure the bank teller rubber stamp, amount (Rs. 5,000), date, and reference are clearly visible</span>
+<div class="flex items-center gap-space-xs mt-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface bg-surface-container-lowest px-space-sm py-0.5 rounded-full font-semibold">JPG</span>
+<span class="font-label-sm text-label-sm text-on-surface bg-surface-container-lowest px-space-sm py-0.5 rounded-full font-semibold">PNG</span>
+<span class="font-label-sm text-label-sm text-on-surface bg-surface-container-lowest px-space-sm py-0.5 rounded-full font-semibold">PDF</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Max 5MB</span>
+</div>
+</div>
+</div>
+<div class="pt-space-sm">
+<button class="w-full py-space-md px-space-lg rounded-xl bg-secondary text-on-secondary font-title-sm text-title-sm font-bold shadow-md hover:bg-on-secondary-container transition-all flex items-center justify-center gap-space-sm" type="submit">
+<span>Upload Deposit Slip &amp; Complete Registration</span>
+<span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Academic Accreditation & Intake Verification Note -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">policy</span>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-primary font-bold">CEFR &amp; EAQUALS Quality Assurance</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Your admission registration provides unconditional entry into the German Department placement diagnostics.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-label-sm text-label-sm bg-surface-container text-primary font-bold px-space-sm py-1 rounded-full">Intake Cap: 24/30 Filled</span>
+</div>
+</div>
+</main>
+</div>
+</section>
+<!-- Interactive Script for Tab Switching & Submission Feedback -->
+<script>
+    function switchPaymentTab(tabKey) {
+      const tabs = ['online', 'transfer', 'deposit'];
+      tabs.forEach(key => {
+        const panel = document.getElementById('panel-' + key);
+        const btn = document.getElementById('tab-btn-' + key);
+        if (key === tabKey) {
+          panel.classList.remove('hidden');
+          panel.classList.add('flex');
+          // Active button styling
+          btn.className = 'p-space-md rounded-xl text-left transition-all duration-200 flex flex-col justify-between bg-primary-container text-on-primary shadow-md';
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) icon.className = 'material-symbols-outlined text-[26px] text-on-primary';
+          const title = btn.querySelector('.font-title-sm');
+          if (title) title.className = 'font-title-sm text-title-sm font-bold block leading-tight text-on-primary';
+          const subtitle = btn.querySelector('.font-body-sm');
+          if (subtitle) subtitle.className = 'font-body-sm text-body-sm text-on-primary-container';
+        } else {
+          panel.classList.remove('flex');
+          panel.classList.add('hidden');
+          // Inactive button styling
+          btn.className = 'p-space-md rounded-xl text-left transition-all duration-200 flex flex-col justify-between bg-surface-container-low text-on-surface hover:bg-surface-container';
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) icon.className = 'material-symbols-outlined text-[26px] text-primary';
+          const title = btn.querySelector('.font-title-sm');
+          if (title) title.className = 'font-title-sm text-title-sm font-bold block leading-tight text-primary';
+          const subtitle = btn.querySelector('.font-body-sm');
+          if (subtitle) subtitle.className = 'font-body-sm text-body-sm text-on-surface-variant';
+        }
+      });
+    }
+
+    function handleFileSelected(input, labelId) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        const label = document.getElementById(labelId);
+        label.textContent = "Selected: " + file.name + " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)";
+        label.classList.add('text-secondary');
+      }
+    }
+
+    function triggerMockPayment() {
+      const btn = document.getElementById('btn-submit-online');
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">sync</span><span>Communicating with Bank Gateway...</span>';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Settlement Approved! Generating Enrolment ID...</span>';
+        btn.classList.remove('bg-secondary');
+        btn.classList.add('bg-primary-container');
+        
+        setTimeout(() => {
+          alert("Payment Confirmed: LKR 5,000 received for Candidate A. K. Dinesh Silva (LA-2025-0941). Your LMS Portal access credentials have been dispatched to your email and phone.");
+        }, 800);
+      }, 1600);
+    }
+
+    function triggerMockUpload(type) {
+      alert(type + " successfully uploaded to Lotus Academy Bursary Desk. A provisional acknowledgment SMS has been dispatched. Verification will conclude within 2 hours.");
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(20,30,60,0.03)] py-space-xl mt-space-xl"><div class="w-full px-margin"><div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-space-xl"><div class="md:col-span-2"><div class="flex items-center gap-space-sm mb-space-sm"><span class="material-symbols-outlined text-primary text-[28px]">verified_user</span><span class="font-title-md text-title-md text-primary font-bold">Lotus Academy Academic Registry &amp; Bursary</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-lg mb-space-md">Official matriculation and bursar management node for global modern languages, CEFR qualification frameworks, and synchronous e-learning modules.</p><div class="flex flex-wrap gap-space-sm"><span class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]">lock</span> PCI-DSS Certified L1</span><span class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]">verified</span> ISO/IEC 27001 Security</span><span class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]">school</span> EAQUALS Quality Accredited</span></div></div><div><h4 class="font-label-lg text-label-lg text-primary mb-space-sm">Bursar Helpdesk</h4><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li>Monday - Friday: 08:00 - 20:00 UTC</li><li>Bursar: bursar@lotus-academy.edu</li><li>Registrar: admissions@lotus-academy.edu</li><li>Direct Wire &amp; Escrow Inquiries</li></ul></div><div><h4 class="font-label-lg text-label-lg text-primary mb-space-sm">Compliance &amp; Governance</h4><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li>FERPA / GDPR Academic Data Privacy</li><li>Tuition Guarantee &amp; Refund Policy</li><li>CEFR Syllabus Verification System</li><li>Institutional Terms of Enrollment</li></ul></div></div><div class="flex flex-col sm:flex-row items-center justify-between pt-space-lg bg-surface-container-low/50 rounded-xl px-space-md py-space-sm"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 Lotus Academy of Languages. All Academic Rights Reserved.</p><div class="flex items-center gap-space-md"><span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-space-xs"><span class="material-symbols-outlined text-secondary text-[14px]">shield</span> 256-Bit TLS Institutional Encryption</span></div></div></div></footer></body></html>

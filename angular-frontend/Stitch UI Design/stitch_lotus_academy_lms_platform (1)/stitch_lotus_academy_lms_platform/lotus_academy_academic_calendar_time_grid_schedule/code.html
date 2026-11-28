@@ -1,0 +1,742 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lotus Academy - Academic Calendar Workspace</title>
+<!-- Tailwind CSS CDN with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            academic: {
+              navy: '#1C284E',
+              dark: '#111A36',
+              lightNavy: '#28386B',
+              surface: '#F8FAFC',
+              border: '#E2E8F0',
+            },
+            lotus: {
+              magenta: '#DE3A80',
+              softPink: '#FDF2F8',
+              accentLight: '#FCE7F3',
+              deepPink: '#BE185D',
+            }
+          },
+          borderRadius: {
+            'dashboard': '28px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-layout">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F1F5F9;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .filled-symbol {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+    /* Subtle minimalist scrollbars */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 p-2 sm:p-4 lg:p-6 flex items-center justify-center">
+<!-- BEGIN: Main App Container -->
+<div class="w-full max-w-[1560px] bg-white rounded-dashboard shadow-2xl shadow-slate-200/80 border border-slate-200/70 flex flex-col lg:flex-row overflow-hidden min-h-[940px]">
+<!-- BEGIN: Left Navigation Sidebar -->
+<aside class="w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-slate-200/80 p-5 flex flex-col justify-between shrink-0">
+<div class="space-y-6">
+<!-- Institute Brand Header with LOGO (https://lh3.googleusercontent.com/aida-public/AB6AXuBvAKNMHJH3pxBxZRBouWSbKrj8KU-oU0B-FkdRY0iS0aWN7d5Qd0xNfUvdEHAfYGjw39C9-QCHgkhQ-SciUsfDNY3Sr-Z4xNuqWwaBnzZzvO87LzQEzOOp_f6esDRQYXOT4sSq-7TmANX6YSyJqXN9rL7vqEBi0U5aVNIhaSNZPV-YcWDFGkTWPzXZd6XZtaNo0ReMeEzfT7P5kJ9tNkVETqgF8jEyWXckCQmlWLgDa500efEstuRo7Ots5qIYc_ZZNw) -->
+<div class="flex items-center gap-3 px-2 py-1">
+<img alt="Lotus Academy Crest" class="w-10 h-10 object-contain rounded-xl shadow-xs border border-slate-100 p-0.5 bg-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVMnTlVvfTNW_69PzstgsVBRg7qhHEp3iSZ5T-_q2JohZchgAvpKFUW11EO0XoIvJ9oKNepQNnsyOOIqlDZKlhki26tdSQw5hPIIw7iHL2Sw8mPa2da7RmU8JClpgL6Na_EOrwuXwKapFZuUgPWTdrZgfgnunRieYl7IHMWRLiraFnWGOzhj-jRSjfacnpe2XRPoSxXgwT7w6xpfdTNCRwi9fBaq2j1i1WuL9AnQbaHh-Sue9JFIlD9TrvqEtgsarweA">
+<div>
+<div class="flex items-center gap-1.5">
+<h1 class="text-sm font-extrabold text-academic-navy tracking-tight leading-tight">Lotus Academy</h1>
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+</div>
+<p class="text-[10px] tracking-wider font-semibold text-slate-400 uppercase">German Institute</p>
+</div>
+</div>
+<!-- Quick Section Label -->
+<div class="px-2">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Main Navigation</p>
+</div>
+<!-- Navigation Menu Items -->
+<nav class="space-y-1 font-medium text-xs">
+<!-- 1. Dashboard -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:text-academic-navy hover:bg-slate-50 transition" href="#">
+<span class="material-symbols-outlined text-[19px]">grid_view</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<!-- 2. My Courses -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:text-academic-navy hover:bg-slate-50 transition" href="#">
+<span class="material-symbols-outlined text-[19px]">menu_book</span>
+<span class="font-medium">My Courses</span>
+<span class="ml-auto text-[10px] px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 font-semibold">4</span>
+</a>
+<!-- 3. Live Classes -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:text-academic-navy hover:bg-slate-50 transition" href="#">
+<span class="material-symbols-outlined text-[19px]">videocam</span>
+<span class="font-medium">Live Classes</span>
+<span class="ml-auto w-2 h-2 rounded-full bg-lotus-magenta animate-pulse"></span>
+</a>
+<!-- 4. Assignments -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:text-academic-navy hover:bg-slate-50 transition" href="#">
+<span class="material-symbols-outlined text-[19px]">assignment</span>
+<span class="font-medium">Assignments</span>
+</a>
+<!-- 5. Attendance & Grades -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:text-academic-navy hover:bg-slate-50 transition" href="#">
+<span class="material-symbols-outlined text-[19px]">bar_chart</span>
+<span class="font-medium">Attendance &amp; Grades</span>
+</a>
+<!-- 6. Schedule (ACTIVE TAB) -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-academic-navy text-white font-semibold shadow-sm shadow-academic-navy/30 transition" href="#">
+<span class="material-symbols-outlined text-[19px] filled-symbol text-white">calendar_month</span>
+<span class="font-semibold">Schedule</span>
+<span class="ml-auto text-[10px] px-1.5 py-0.5 rounded bg-white/20 text-white font-bold">Week</span>
+</a>
+<!-- 7. Resources -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:text-academic-navy hover:bg-slate-50 transition" href="#">
+<span class="material-symbols-outlined text-[19px]">folder_open</span>
+<span class="font-medium">Resources</span>
+</a>
+<!-- 8. Settings -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:text-academic-navy hover:bg-slate-50 transition" href="#">
+<span class="material-symbols-outlined text-[19px]">tune</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Bottom: Fast Workspace Info -->
+<div class="mt-8 pt-4 border-t border-slate-100 space-y-3">
+<div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 flex items-center justify-between">
+<div>
+<p class="text-[11px] font-bold text-academic-navy">Intensive CEFR B1</p>
+<p class="text-[10px] text-slate-500 font-medium">Batch #B1-DE-2025</p>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-lotus-softPink text-lotus-deepPink border border-pink-100">Active</span>
+</div>
+<!-- Plan Info Small -->
+<div class="bg-gradient-to-br from-academic-navy to-academic-dark rounded-2xl p-3.5 text-white flex items-center justify-between shadow-sm">
+<div>
+<p class="text-[10px] text-slate-300 font-medium">Upgrade to Pro</p>
+<p class="text-xs font-bold text-white tracking-tight">C1 Goethe Prep</p>
+</div>
+<button class="w-7 h-7 rounded-lg bg-lotus-magenta hover:bg-pink-600 transition flex items-center justify-center text-white shadow-xs">
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- END: Left Navigation Sidebar -->
+<!-- BEGIN: Main Workspace Area -->
+<div class="flex-1 flex flex-col min-w-0 bg-white">
+<!-- BEGIN: Top Workspace Header -->
+<header class="px-6 py-4 border-b border-slate-200/80 flex flex-col xl:flex-row xl:items-center justify-between gap-4 bg-white/80 backdrop-blur-md sticky top-0 z-30">
+<!-- Title & Academic Term Pill -->
+<div class="flex flex-wrap items-center gap-3">
+<div>
+<div class="flex items-center gap-2.5">
+<h2 class="text-xl font-extrabold text-academic-navy tracking-tight">Class &amp; Examination Schedule</h2>
+<!-- Academic term filter pill -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-academic-navy/5 text-academic-navy border border-academic-navy/10">
+<span class="w-1.5 h-1.5 rounded-full bg-lotus-magenta"></span>
+              Winter Intensive 2025 • CEFR B1
+            </span>
+</div>
+<div class="flex items-center gap-2 mt-0.5 text-xs text-slate-500">
+<!-- Mini date picker display -->
+<div class="flex items-center gap-1 font-semibold text-slate-700 bg-slate-100/80 px-2 py-0.5 rounded-md">
+<span class="material-symbols-outlined text-[14px] text-slate-500">today</span>
+<span class="">October 24, 2025</span>
+</div>
+<span class="text-slate-300">•</span>
+<span class="">Week 43 • CET Berlin Timezone</span>
+</div>
+</div>
+</div>
+<!-- Actions, Search, Primary Button, Profile -->
+<div class="flex items-center gap-3 flex-wrap">
+<!-- Search bar -->
+<div class="relative w-48 sm:w-56">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[17px]">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-academic-navy/20 focus:border-academic-navy text-slate-700 placeholder-slate-400 transition" placeholder="Search sessions, exams..." type="text">
+</div>
+<!-- + Book Session Primary Button -->
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-academic-navy hover:bg-slate-900 text-white text-xs font-bold shadow-sm shadow-academic-navy/25 transition">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span class="">Book Session</span>
+</button>
+<!-- Notification Bell -->
+<button aria-label="Notifications" class="relative w-9 h-9 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 flex items-center justify-center transition">
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-lotus-magenta ring-2 ring-white"></span>
+</button>
+<!-- Student Profile: Dinesh Silva -->
+<div class="flex items-center gap-2.5 pl-2 border-l border-slate-200">
+<img alt="Dinesh Silva profile" class="w-8 h-8 rounded-full border border-slate-200 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCboHUALdpLOeoh3bV2J3tISnDwEcxZ9oE41XbL8KYE2A_DxcNTT9W9HPUZk6DaW4tGBnOfI0Y71gvWDqzukCBdrN-HDWfZrLg_s3Qy93Regul2FTQLgwJ803xtgURyFw8MnOr7-tuQFRlLuS7qQ9pX0U3QBJCVWwVuPqRz1iy8q_qv0sPwhgWXfcbsV-wyao5H8IKTBC2Xl67G0GBABjVavybDviv0zBC3_RVXEUh68ooOUZp_For4">
+<div class="hidden sm:block text-left">
+<p class="text-xs font-bold text-academic-navy leading-none">Dinesh Silva</p>
+<p class="text-[10px] font-semibold text-slate-400 mt-0.5">Medical German Track</p>
+</div>
+</div>
+</div>
+</header>
+<!-- END: Top Workspace Header -->
+<!-- BEGIN: Workspace Split (Center Calendar Grid + Right Inspection Sidebar) -->
+<div class="flex-1 flex flex-col xl:flex-row overflow-hidden">
+<!-- BEGIN: Center Schedule Interactive Grid -->
+<section class="flex-1 p-5 lg:p-6 overflow-y-auto space-y-4">
+<!-- Controls Bar: View Tabs + Week Navigation -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-slate-200/80 shadow-xs">
+<!-- Calendar Week Nav -->
+<div class="flex items-center gap-2">
+<div class="flex items-center border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+<button class="px-2 py-1.5 hover:bg-slate-50 text-slate-600 border-r border-slate-200 transition" title="Previous Week">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<button class="px-3 py-1.5 text-xs font-bold text-academic-navy hover:bg-slate-50 transition">
+                Today
+              </button>
+<button class="px-2 py-1.5 hover:bg-slate-50 text-slate-600 transition" title="Next Week">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+<span class="text-xs font-bold text-slate-800 ml-1">October 20 – 25, 2025</span>
+<span class="text-[11px] font-semibold text-lotus-magenta bg-lotus-softPink px-2 py-0.5 rounded-full border border-pink-100">Live Week</span>
+</div>
+<!-- Day, Week, Month, Agenda toggle -->
+<div class="inline-flex p-1 bg-slate-100/90 rounded-xl text-xs font-semibold">
+<button class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition">Day</button>
+<button class="px-3 py-1 rounded-lg bg-white text-academic-navy font-bold shadow-xs transition">Week</button>
+<button class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition">Month</button>
+<button class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition">Agenda</button>
+</div>
+</div>
+<!-- Weekly Calendar Grid Container -->
+<div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+<!-- Weekday Headers (Mon Oct 20 to Sat Oct 25) -->
+<div class="grid grid-cols-7 border-b border-slate-100 bg-white text-center text-xs">
+  <!-- Time Column Header -->
+  <div class="py-3.5 px-2 border-r border-slate-100 text-slate-400 font-bold uppercase text-[10px] tracking-wider flex items-center justify-center">
+    TIME (CET)
+  </div>
+  <!-- Mon 20 -->
+  <div class="py-3 px-1 border-r border-slate-100 flex flex-col items-center justify-center">
+    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block leading-tight">MON</span>
+    <span class="text-base font-extrabold text-slate-700 mt-0.5">20</span>
+  </div>
+  <!-- Tue 21 -->
+  <div class="py-3 px-1 border-r border-slate-100 flex flex-col items-center justify-center">
+    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block leading-tight">TUE</span>
+    <span class="text-base font-extrabold text-slate-700 mt-0.5">21</span>
+  </div>
+  <!-- Wed 22 -->
+  <div class="py-3 px-1 border-r border-slate-100 flex flex-col items-center justify-center">
+    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block leading-tight">WED</span>
+    <span class="text-base font-extrabold text-slate-700 mt-0.5">22</span>
+  </div>
+  <!-- Thu 23 -->
+  <div class="py-3 px-1 border-r border-slate-100 flex flex-col items-center justify-center">
+    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block leading-tight">THU</span>
+    <span class="text-base font-extrabold text-slate-700 mt-0.5">23</span>
+  </div>
+  <!-- Fri 24 (TODAY - HIGHLIGHTED) -->
+  <div class="py-3 px-1 border-r border-slate-100 bg-slate-50/60 flex flex-col items-center justify-center relative">
+    <span class="text-[10px] font-bold text-rose-500 uppercase tracking-wider block leading-tight">FRI • TODAY</span>
+    <span class="w-7 h-7 rounded-full bg-academic-navy text-white text-xs font-black flex items-center justify-center mt-0.5 shadow-sm">24</span>
+  </div>
+  <!-- Sat 25 -->
+  <div class="py-3 px-1 flex flex-col items-center justify-center">
+    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block leading-tight">SAT</span>
+    <span class="text-base font-extrabold text-slate-700 mt-0.5">25</span>
+  </div>
+</div>
+<!-- Time-Slot Grid Body (09:00 - 18:00) -->
+<div class="relative divide-y divide-slate-100 text-xs"><!-- Row 1: 09:00 -->
+<div class="grid grid-cols-7 min-h-[110px]">
+  <!-- Time label -->
+  <div class="p-3.5 border-r border-slate-100 text-[11px] font-bold text-slate-400 text-center select-none flex items-start justify-center pt-3">
+    09:00
+  </div>
+  <!-- Mon: Passive Voice Drills -->
+  <div class="border-r border-slate-100 p-2 flex flex-col">
+    <div class="h-full bg-sky-50/60 border border-sky-100 rounded-2xl p-2.5 flex flex-col justify-between shadow-xs transition hover:shadow-sm">
+      <div>
+        <div class="flex items-center justify-between text-[10px] text-slate-500 font-semibold mb-1">
+          <span class="leading-none">09:00 - 10:30</span>
+          <span class="material-symbols-outlined text-[14px] text-emerald-500 font-bold">check_circle</span>
+        </div>
+        <h4 class="font-bold text-[12px] text-academic-navy leading-tight truncate">Passive...</h4>
+        <p class="text-[10px] text-slate-400 font-medium truncate mt-0.5">Frau M...</p>
+      </div>
+      <span class="text-[10px] text-emerald-600 font-bold mt-2">Attended</span>
+    </div>
+  </div>
+  <!-- Tue: Empty -->
+  <div class="border-r border-slate-100 p-2"></div>
+  <!-- Wed: Clinical Vocabulary -->
+  <div class="border-r border-slate-100 p-2 flex flex-col">
+    <div class="h-full bg-sky-50/70 border-l-4 border-l-sky-500 border border-sky-100 rounded-2xl p-2.5 flex flex-col justify-between shadow-xs transition hover:shadow-sm">
+      <div>
+        <div class="flex items-center justify-between text-[10px] text-slate-500 font-semibold mb-1">
+          <span class="leading-none">09:00 - 10:30</span>
+          <span class="material-symbols-outlined text-[14px] text-emerald-500 font-bold">check_circle</span>
+        </div>
+        <h4 class="font-bold text-[12px] text-academic-navy leading-tight truncate">Clinic...</h4>
+        <p class="text-[10px] text-slate-400 font-medium truncate mt-0.5">Dr. Rich...</p>
+      </div>
+      <span class="text-[10px] text-sky-600 font-bold mt-2">Completed</span>
+    </div>
+  </div>
+  <!-- Thu: Empty -->
+  <div class="border-r border-slate-100 p-2"></div>
+  <!-- Fri (Today): Modul 06 Syntax Drills (Dark Live Card) -->
+  <div class="border-r border-slate-100 p-2 bg-slate-50/50 flex flex-col">
+    <div class="h-full bg-academic-navy text-white rounded-2xl p-2.5 flex flex-col justify-between shadow-md transition hover:shadow-lg">
+      <div>
+        <div class="inline-block bg-lotus-magenta text-white font-bold text-[9px] px-2 py-0.5 rounded-md mb-1.5">
+          09:00 - 10:30
+        </div>
+        <h4 class="font-bold text-[12px] text-white leading-tight truncate">Modul...</h4>
+        <p class="text-[10px] text-slate-300 font-medium truncate mt-0.5">Hr. Web...</p>
+      </div>
+      <div class="pt-2 flex items-center justify-between gap-1">
+        <span class="text-[10px] text-emerald-400 font-bold flex items-center gap-1">
+          <span class="material-symbols-outlined text-[13px]">videocam</span> Live
+        </span>
+        <button class="px-2.5 py-0.5 rounded-full bg-white text-academic-navy text-[10px] font-extrabold hover:bg-slate-100 transition shadow-xs">
+          Join
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Sat: Empty -->
+  <div class="p-2"></div>
+</div>
+
+<!-- Row 2: 11:00 -->
+<div class="grid grid-cols-7 min-h-[110px]">
+  <!-- Time label -->
+  <div class="p-3.5 border-r border-slate-100 text-[11px] font-bold text-slate-400 text-center select-none flex items-start justify-center pt-3">
+    11:00
+  </div>
+  <!-- Mon: Empty -->
+  <div class="border-r border-slate-100 p-2"></div>
+  <!-- Tue: Weekly Vocab Quiz -->
+  <div class="border-r border-slate-100 p-2 flex flex-col">
+    <div class="h-full bg-slate-50/80 border border-slate-200/60 rounded-2xl p-2.5 flex flex-col justify-between shadow-xs transition hover:shadow-sm">
+      <div>
+        <div class="flex items-center justify-between text-[10px] text-slate-500 font-semibold mb-1">
+          <span class="leading-none">11:00 - 12:00</span>
+          <span class="font-bold text-emerald-700 bg-emerald-100/70 px-1.5 py-0.5 rounded-full text-[9px]">98/100</span>
+        </div>
+        <h4 class="font-bold text-[12px] text-academic-navy leading-tight truncate">Weekl...</h4>
+        <p class="text-[10px] text-slate-400 font-medium truncate mt-0.5">B1 Core...</p>
+      </div>
+      <span class="text-[10px] text-slate-500 font-semibold mt-2">Score Recorded</span>
+    </div>
+  </div>
+  <!-- Wed: Empty -->
+  <div class="border-r border-slate-100 p-2"></div>
+  <!-- Thu: Empty -->
+  <div class="border-r border-slate-100 p-2"></div>
+  <!-- Fri (Today): Medical Exam -->
+  <div class="border-r border-slate-100 p-2 bg-slate-50/50 flex flex-col">
+    <div class="h-full bg-rose-50/70 border-l-4 border-l-rose-400 border border-rose-200/60 rounded-2xl p-2.5 flex flex-col justify-between shadow-xs transition hover:shadow-sm">
+      <div>
+        <div class="flex items-center justify-between text-[10px] mb-1">
+          <span class="font-bold uppercase text-rose-700 bg-rose-200/60 px-1.5 py-0.5 rounded text-[9px]">EXAM</span>
+          <span class="text-[10px] font-bold text-rose-800">11:00 - 12:30</span>
+        </div>
+        <h4 class="font-bold text-[12px] text-rose-950 leading-tight truncate">Medic...</h4>
+        <p class="text-[10px] text-rose-700 font-medium truncate mt-0.5">Hall B • ...</p>
+      </div>
+      <div class="pt-1.5 flex items-center justify-end">
+        <button class="px-2 py-0.5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold transition">
+          Instructions
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Sat: CEFR Speaking Mock -->
+  <div class="p-2 flex flex-col">
+    <div class="h-full bg-amber-50/70 border-l-4 border-l-amber-500 border border-amber-200/70 rounded-2xl p-2.5 flex flex-col justify-between shadow-xs transition hover:shadow-sm">
+      <div>
+        <div class="flex items-center justify-between text-[10px] mb-1">
+          <span class="font-bold uppercase text-amber-900 bg-amber-200/70 px-1.5 py-0.5 rounded text-[9px]">MOCK TRIAL</span>
+          <span class="text-[10px] font-bold text-amber-800">11:00</span>
+        </div>
+        <h4 class="font-bold text-[12px] text-amber-950 leading-tight truncate">CEFR...</h4>
+        <p class="text-[10px] text-amber-800 font-medium truncate mt-0.5">Dr. Brau...</p>
+      </div>
+      <div class="pt-1.5 flex items-center justify-end">
+        <button class="px-2 py-0.5 rounded-full border border-amber-300 text-[10px] font-bold text-amber-900 hover:bg-amber-100 transition">
+          Checklist
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 3: 14:00 -->
+<div class="grid grid-cols-7 min-h-[110px]">
+  <!-- Time label -->
+  <div class="p-3.5 border-r border-slate-100 text-[11px] font-bold text-slate-400 text-center select-none flex items-start justify-center pt-3">
+    14:00
+  </div>
+  <!-- Mon: Dative Prepositions -->
+  <div class="border-r border-slate-100 p-2 flex flex-col">
+    <div class="h-full bg-emerald-50/40 border-l-4 border-l-emerald-500 border border-emerald-100 rounded-2xl p-2.5 flex flex-col justify-between shadow-xs transition hover:shadow-sm">
+      <div>
+        <div class="flex items-center justify-between text-[10px] text-slate-500 font-semibold mb-1">
+          <span class="leading-none">14:00 - 15:00</span>
+          <span class="material-symbols-outlined text-[14px] text-emerald-500 font-bold">check_circle</span>
+        </div>
+        <h4 class="font-bold text-[12px] text-slate-800 leading-tight truncate">Dative...</h4>
+        <p class="text-[10px] text-slate-400 font-medium truncate mt-0.5">Self-St...</p>
+      </div>
+      <div class="mt-2">
+        <p class="text-[10px] text-slate-400 font-medium leading-none">1.0 hr</p>
+        <span class="text-[10px] text-emerald-600 font-bold">Done</span>
+      </div>
+    </div>
+  </div>
+  <!-- Tue: Empty -->
+  <div class="border-r border-slate-100 p-2"></div>
+  <!-- Wed: Hospital Case Dialogue -->
+  <div class="border-r border-slate-100 p-2 flex flex-col">
+    <div class="h-full bg-sky-50/60 border-l-4 border-l-sky-500 border border-sky-100 rounded-2xl p-2.5 flex flex-col justify-between shadow-xs transition hover:shadow-sm">
+      <div>
+        <div class="flex items-center justify-between text-[10px] mb-1">
+          <span class="font-bold uppercase bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded text-[9px]">CLINICAL</span>
+          <span class="text-[9px] font-semibold text-slate-400">14:00 - 15:30</span>
+        </div>
+        <h4 class="font-bold text-[12px] text-sky-950 leading-tight truncate">Hospi...</h4>
+        <p class="text-[10px] text-sky-700 font-medium truncate mt-0.5">Sim Ro...</p>
+      </div>
+      <span class="text-[10px] text-sky-700 font-semibold flex items-center gap-1 mt-2">
+        <span class="material-symbols-outlined text-[13px]">medical_services</span> Simulation Lab
+      </span>
+    </div>
+  </div>
+  <!-- Thu: Phonetics Lab -->
+  <div class="border-r border-slate-100 p-2 flex flex-col">
+    <div class="h-full bg-purple-50/60 border-l-4 border-l-purple-500 border border-purple-100 rounded-2xl p-2.5 flex flex-col justify-between shadow-xs transition hover:shadow-sm">
+      <div>
+        <div class="flex items-center justify-between text-[10px] mb-1">
+          <span class="font-bold uppercase text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded text-[9px]">PHONETICS</span>
+          <span class="text-[9px] font-semibold text-slate-400">14:00 - 15:30</span>
+        </div>
+        <h4 class="font-bold text-[12px] text-purple-950 leading-tight truncate">Glotta...</h4>
+        <p class="text-[10px] text-purple-700 font-medium truncate mt-0.5">Booth ...</p>
+      </div>
+      <span class="text-[10px] text-purple-700 font-semibold flex items-center gap-1 mt-2">
+        <span class="material-symbols-outlined text-[13px]">mic</span> Audio Booth
+      </span>
+    </div>
+  </div>
+  <!-- Fri (Today): Peer Tandem -->
+  <div class="border-r border-slate-100 p-2 bg-slate-50/50 flex flex-col">
+    <div class="h-full bg-emerald-50/60 border-l-4 border-l-emerald-500 border border-emerald-100 rounded-2xl p-2.5 flex flex-col justify-between shadow-xs transition hover:shadow-sm">
+      <div>
+        <div class="flex items-center justify-between text-[10px] mb-1">
+          <span class="font-bold uppercase text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded text-[9px]">SPEAKING</span>
+          <span class="text-[9px] font-semibold text-slate-400">14:00 - 15:00</span>
+        </div>
+        <h4 class="font-bold text-[12px] text-emerald-950 leading-tight truncate">Peer T...</h4>
+        <p class="text-[10px] text-emerald-800 font-medium truncate mt-0.5">Pod 3 • ...</p>
+      </div>
+      <span class="text-[10px] text-emerald-700 font-semibold flex items-center gap-1 mt-2">
+        <span class="material-symbols-outlined text-[13px]">groups</span> Case Scenarios
+      </span>
+    </div>
+  </div>
+  <!-- Sat: Empty -->
+  <div class="p-2"></div>
+</div>
+
+<!-- Row 4: 16:00 -->
+<div class="grid grid-cols-7 min-h-[110px]">
+  <!-- Time label -->
+  <div class="p-3.5 border-r border-slate-100 text-[11px] font-bold text-slate-400 text-center select-none flex items-start justify-center pt-3">
+    16:00
+  </div>
+  <!-- Mon: Empty -->
+  <div class="border-r border-slate-100 p-2"></div>
+  <!-- Tue: 1-on-1 Office Hours -->
+  <div class="border-r border-slate-100 p-2 flex flex-col">
+    <div class="h-full bg-slate-50 border-l-4 border-l-slate-400 border border-slate-200/80 rounded-2xl p-2.5 flex flex-col justify-between shadow-xs transition hover:shadow-sm">
+      <div>
+        <div class="flex items-center justify-between text-[10px] text-slate-500 font-semibold mb-1">
+          <span class="leading-none">16:15 - 16:45</span>
+          <span class="material-symbols-outlined text-[13px] text-slate-600">chat</span>
+        </div>
+        <h4 class="font-bold text-[12px] text-slate-800 leading-tight truncate">1-on-...</h4>
+        <p class="text-[10px] text-slate-400 font-medium truncate mt-0.5">Prof. S...</p>
+      </div>
+      <div class="pt-1.5 flex items-center justify-start">
+        <button class="px-2.5 py-0.5 rounded-full border border-slate-300 text-[10px] font-bold text-slate-700 hover:bg-slate-100 transition">
+          Connect
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Wed: Empty -->
+  <div class="border-r border-slate-100 p-2"></div>
+  <!-- Thu: Empty -->
+  <div class="border-r border-slate-100 p-2"></div>
+  <!-- Fri (Today): Study Break & Q&A -->
+  <div class="border-r border-slate-100 p-2 bg-slate-50/50 flex flex-col">
+    <div class="h-full rounded-2xl p-3 flex flex-col items-center justify-center text-slate-400 text-[11px] font-semibold bg-slate-100/60 border border-dashed border-slate-200/80 text-center leading-relaxed">
+      Study<br>Break &amp;<br>Q&amp;A
+    </div>
+  </div>
+  <!-- Sat: Empty -->
+  <div class="p-2"></div>
+</div></div>
+</div>
+<!-- Weekly Summary Footer Bar -->
+<div class="bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-3">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1.5 font-bold text-academic-navy">
+<span class="w-2.5 h-2.5 rounded-full bg-academic-navy"></span>
+              Live Classes (12h)
+            </span>
+<span class="flex items-center gap-1.5 font-bold text-purple-700">
+<span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+              Phonetics Labs (3h)
+            </span>
+<span class="flex items-center gap-1.5 font-bold text-amber-700">
+<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              Assessments (2)
+            </span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-[11px] text-slate-500">Need to reschedule an oral examination?</span>
+<button class="text-xs font-bold text-lotus-magenta hover:underline">Contact Dean of Studies</button>
+</div>
+</div>
+</section>
+<!-- END: Center Schedule Interactive Grid -->
+<!-- BEGIN: Right Inspection & Metrics Panel -->
+<aside class="w-full xl:w-96 border-t xl:border-t-0 xl:border-l border-slate-200/80 bg-slate-50/50 p-5 lg:p-6 flex flex-col gap-5 shrink-0 overflow-y-auto">
+<!-- Widget 1: Attendance & Goethe Quota Tracker -->
+<div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Attendance &amp; Goethe Quota</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Safely Met</span>
+</div>
+<div class="flex items-center gap-4 pt-1">
+<!-- Radial Score Ring -->
+<div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+<svg class="w-14 h-14 -rotate-90" viewBox="0 0 36 36">
+<path class="text-slate-100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-academic-navy" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="96, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<div class="absolute text-center">
+<span class="text-xs font-black text-academic-navy">96%</span>
+</div>
+</div>
+<div class="space-y-1">
+<p class="text-xs font-bold text-academic-navy leading-tight">14 of 18 hrs scheduled this week</p>
+<p class="text-[11px] text-slate-500">Official Goethe minimum threshold is 80% attendance.</p>
+<div class="flex items-center gap-1.5 text-[11px] font-semibold text-lotus-magenta pt-0.5">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span class="">3 days to Goethe mock exam</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Widget 2: Mini Month Calendar Widget -->
+<div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-3">
+<div class="flex items-center justify-between pb-1 border-b border-slate-100">
+<h3 class="text-xs font-bold text-academic-navy">October 2025</h3>
+<div class="flex items-center gap-1 text-slate-500">
+<button class="hover:text-academic-navy p-0.5"><span class="material-symbols-outlined text-[16px]">chevron_left</span></button>
+<button class="hover:text-academic-navy p-0.5"><span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
+</div>
+</div>
+<!-- Mini Calendar Grid -->
+<div class="text-[11px]">
+<div class="grid grid-cols-7 text-center font-bold text-slate-400 mb-1.5">
+<span class="">M</span><span class="">T</span><span class="">W</span><span class="">T</span><span class="">F</span><span class="">S</span><span class="">S</span>
+</div>
+<div class="grid grid-cols-7 gap-y-1.5 text-center text-slate-600 font-medium"><!-- Week 1 -->
+<span class="text-slate-300 py-1 text-center select-none text-[11px]">29</span>
+<span class="text-slate-300 py-1 text-center select-none text-[11px]">30</span>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">1</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">2</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">3</button>
+<button class="py-1 flex flex-col items-center justify-center hover:bg-slate-100 rounded-lg transition text-[11px]">
+  <span class="leading-none text-slate-700">4</span>
+  <span class="w-1 h-1 rounded-full bg-slate-300 mt-0.5"></span>
+</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">5</button>
+<!-- Week 2 -->
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">6</button>
+<button class="py-1 flex flex-col items-center justify-center hover:bg-slate-100 rounded-lg transition text-[11px]">
+  <span class="leading-none text-slate-700">7</span>
+  <span class="w-1 h-1 rounded-full bg-academic-navy mt-0.5"></span>
+</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">8</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">9</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">10</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">11</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">12</button>
+<!-- Week 3 -->
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">13</button>
+<button class="py-1 flex flex-col items-center justify-center hover:bg-slate-100 rounded-lg transition text-[11px]">
+  <span class="leading-none text-slate-700">14</span>
+  <span class="w-1 h-1 rounded-full bg-academic-navy mt-0.5"></span>
+</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">15</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">16</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">17</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">18</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">19</button>
+<!-- Week 4 -->
+<button class="py-1 flex flex-col items-center justify-center hover:bg-slate-100 rounded-lg transition text-[11px]">
+  <span class="leading-none text-slate-700 font-semibold">20</span>
+  <span class="w-1 h-1 rounded-full bg-academic-navy mt-0.5"></span>
+</button>
+<button class="py-1 flex flex-col items-center justify-center hover:bg-slate-100 rounded-lg transition text-[11px]">
+  <span class="leading-none text-slate-700 font-semibold">21</span>
+  <span class="w-1 h-1 rounded-full bg-purple-500 mt-0.5"></span>
+</button>
+<button class="py-1 flex flex-col items-center justify-center hover:bg-slate-100 rounded-lg transition text-[11px]">
+  <span class="leading-none text-slate-700 font-semibold">22</span>
+  <span class="w-1 h-1 rounded-full bg-sky-500 mt-0.5"></span>
+</button>
+<button class="py-1 flex flex-col items-center justify-center hover:bg-slate-100 rounded-lg transition text-[11px]">
+  <span class="leading-none text-slate-700 font-semibold">23</span>
+  <span class="w-1 h-1 rounded-full bg-academic-navy mt-0.5"></span>
+</button>
+<div class="py-0.5 flex flex-col items-center justify-center">
+  <span class="w-5 h-5 bg-academic-navy text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-xs">24</span>
+</div>
+<button class="py-1 flex flex-col items-center justify-center hover:bg-slate-100 rounded-lg text-amber-700 font-bold transition text-[11px]">
+  <span class="leading-none">25</span>
+  <span class="w-1 h-1 rounded-full bg-amber-500 mt-0.5"></span>
+</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">26</button>
+<!-- Week 5 -->
+<button class="py-1 flex flex-col items-center justify-center hover:bg-slate-100 rounded-lg transition text-[11px]">
+  <span class="leading-none text-slate-700">27</span>
+  <span class="w-1 h-1 rounded-full bg-rose-500 mt-0.5"></span>
+</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">28</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">29</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">30</button>
+<button class="py-1 text-center text-slate-700 hover:bg-slate-100 rounded-lg transition text-[11px]">31</button>
+<span class="text-slate-300 py-1 text-center select-none text-[11px]">1</span>
+<span class="text-slate-300 py-1 text-center select-none text-[11px]">2</span></div>
+</div>
+</div>
+<!-- Widget 3: Upcoming Deadlines & Milestones List -->
+<div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Upcoming Deadlines</h3>
+<span class="text-[11px] font-bold text-academic-navy">3 Pending</span>
+</div>
+<div class="space-y-2.5">
+<!-- Item 1 -->
+<div class="p-2.5 rounded-xl border border-slate-100 hover:border-slate-200 bg-slate-50/60 transition space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h4 class="text-xs font-bold text-academic-navy">Modul 06 Essay: Subordinate Clauses</h4>
+<p class="text-[10px] text-slate-500">Due in 18 hours • PDF Upload</p>
+</div>
+<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 whitespace-nowrap">Urgent</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[10px] text-slate-400 font-medium">Max 400 Wörter</span>
+<button class="px-2 py-1 rounded-lg bg-academic-navy hover:bg-slate-800 text-white text-[10px] font-bold transition">
+                  Submit Now
+                </button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-2.5 rounded-xl border border-slate-100 hover:border-slate-200 bg-slate-50/60 transition space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h4 class="text-xs font-bold text-academic-navy">Clinical Vocabulary Flashcard Deck</h4>
+<p class="text-[10px] text-slate-500">Sunday, Oct 26 • 23:59 CET</p>
+</div>
+<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 whitespace-nowrap">2 Days</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[10px] text-slate-400 font-medium">100 Terms</span>
+<button class="px-2 py-1 rounded-lg border border-slate-300 hover:bg-white text-slate-700 text-[10px] font-bold transition">
+                  Review Cards
+                </button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-2.5 rounded-xl border border-slate-100 hover:border-slate-200 bg-slate-50/60 transition space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h4 class="text-xs font-bold text-academic-navy">Goethe Oral Trial Self-Assessment Form</h4>
+<p class="text-[10px] text-slate-500">Monday, Oct 27 • 09:00 CET</p>
+</div>
+<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 whitespace-nowrap">Prep Form</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[10px] text-slate-400 font-medium">Pre-interview</span>
+<button class="px-2 py-1 rounded-lg border border-slate-300 hover:bg-white text-slate-700 text-[10px] font-bold transition">
+                  Fill Form
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Widget 4: Quick Calendar Sync Button -->
+<div class="mt-auto pt-1">
+<button class="w-full py-2.5 px-3 rounded-xl bg-white border border-slate-300 hover:border-academic-navy hover:bg-slate-50 text-academic-navy text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition group">
+<span class="material-symbols-outlined text-[17px] text-lotus-magenta group-hover:scale-110 transition-transform">event_repeat</span>
+<span class="">Export to Google Calendar / Apple iCal (.ics)</span>
+</button>
+</div>
+</aside>
+<!-- END: Right Inspection & Metrics Panel -->
+</div>
+<!-- END: Workspace Split -->
+</div>
+<!-- END: Main Workspace Area -->
+</div>
+<!-- END: Main App Container -->
+
+
+</body></html>

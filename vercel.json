@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm install && npm --prefix angular-frontend install",
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "angular-frontend/dist/angular-frontend/browser",
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "{data/**,types/**,server.ts}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

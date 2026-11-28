@@ -1,0 +1,31 @@
+{
+  "name": "lotus-academy-lms",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node node_modules/tsx/dist/cli.mjs server.ts",
+    "server": "node node_modules/tsx/dist/cli.mjs server.ts",
+    "dev:angular": "cmd /c \"for %I in (.) do cd /d %~sI && node angular-frontend/node_modules/@angular/cli/bin/ng.js serve --project=angular-frontend --port=4200\"",
+    "start:angular": "cmd /c \"for %I in (.) do cd /d %~sI && node angular-frontend/node_modules/@angular/cli/bin/ng.js serve --project=angular-frontend --port=4200\"",
+    "build:angular": "cmd /c \"for %I in (.) do cd /d %~sI && node angular-frontend/node_modules/@angular/cli/bin/ng.js build --project=angular-frontend\"",
+    "build:vercel": "node scripts/generate-runtime-env.mjs && npm run build:angular",
+    "lint": "node node_modules/typescript/bin/tsc --noEmit",
+    "test": "node node_modules/tsx/dist/cli.mjs --test tests/**/*.test.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@types/nodemailer": "^8.0.2",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "nodemailer": "^10.6.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}

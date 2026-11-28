@@ -1,0 +1,56 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOriginPatterns:
+              - "http://localhost:*"
+              - "${FRONTEND_URL:http://localhost:4200}"
+              - "${CORS_ALLOWED_ORIGIN_PATTERN:https://*.vercel.app}"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            allowCredentials: true
+            maxAge: 3600
+      routes:
+        # 1. Identity & User Service (Modules 01 - 04)
+        - id: identity-service
+          uri: ${IDENTITY_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/v1/auth/**, /api/v1/users/**, /api/v1/students/**, /api/v1/lecturers/**
+
+        # 2. Curriculum & Class Service (Modules 05 - 08)
+        - id: curriculum-service
+          uri: ${CURRICULUM_SERVICE_URL:http://localhost:8082}
+          predicates:
+            - Path=/api/v1/languages/**, /api/v1/courses/**, /api/v1/modules/**, /api/v1/classes/**
+
+        # 3. Academic Operations Service (Modules 09 - 15, 18)
+        - id: academic-operations-service
+          uri: ${ACADEMIC_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/v1/enrollments/**, /api/v1/schedules/**, /api/v1/materials/**, /api/v1/assignments/**, /api/v1/quizzes/**, /api/v1/attendance/**, /api/v1/grades/**, /api/v1/certificates/**
+
+        # 4. Communication & CMS Service (Modules 16, 17, 19, 20)
+        - id: communication-cms-service
+          uri: ${CMS_SERVICE_URL:http://localhost:8084}
+          predicates:
+            - Path=/api/v1/announcements/**, /api/v1/messages/**, /api/v1/notifications/**, /api/v1/analytics/**, /api/v1/cms/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

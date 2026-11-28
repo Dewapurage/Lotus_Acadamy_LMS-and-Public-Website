@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lotus Academy - Class &amp; Exam Schedule</title>
+<!-- Tailwind CSS CDN with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            academic: {
+              navy: '#1C284E',
+              dark: '#131B36',
+              lightNavy: '#28386B',
+            },
+            lotus: {
+              pink: '#DE3A80',
+              softPink: '#FDF2F8',
+              lavenderBg: '#EFF3FA',
+            }
+          },
+          borderRadius: {
+            'dashboard': '32px',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Typography and Micro-styles -->
+<style data-purpose="custom-layout">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #EFF3FA;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .filled-symbol {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Smooth custom scrollbars for subtle responsive overflows */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 p-3 sm:p-6 lg:p-8 flex items-center justify-center">
+<!-- BEGIN: MainDashboardCanvas -->
+<div class="w-full max-w-[1440px] bg-white rounded-dashboard shadow-2xl shadow-slate-200/70 border border-slate-100 flex flex-col lg:flex-row overflow-hidden min-h-[920px]">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-full lg:w-72 bg-white border-b lg:border-b-0 lg:border-r border-slate-100 p-6 flex flex-col justify-between shrink-0">
+<div>
+<!-- Logo and Institute Branding -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<img alt="Lotus Academy Crest" class="w-11 h-11 object-contain rounded-full shadow-sm border border-slate-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM3IcAG8-M-SWcfThJ8MqKnd7p3m5gLHrytaOlrjZuvlNRzEu-eH_L0sAnndZTcc_QJZoAfUqnK-DXBIwDeTR1X7JmlzIQTHYcGPu0ca0dRAC_pgljT87UgIQ89vLgvGugk1WHDiirBcmeBSWrwS-U9dmVuHDcMBdSKS_obbMK4o3Pta91GDcGu-TghX7SvTeFhdgVLugDE-Twtd_a5xkiB8qDCek5yzSMcx-pc-friRGnp8cuE2wQRBAn7y2xwckEhVAUoZhKhAwABA">
+<div>
+<h1 class="text-base font-bold text-academic-navy tracking-tight leading-tight">Lotus Academy</h1>
+<p class="text-[10px] tracking-wider font-semibold text-slate-400 uppercase">German Institute</p>
+</div>
+</div>
+<!-- Navigation Menu -->
+<nav class="space-y-1.5 font-medium text-sm">
+<!-- 1. Dashboard -->
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-2xl text-slate-500 hover:text-academic-navy hover:bg-slate-50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span class="">Dashboard</span>
+</a>
+<!-- 2. My Courses -->
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-2xl text-slate-500 hover:text-academic-navy hover:bg-slate-50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span class="">My Courses</span>
+</a>
+<!-- 3. Live Classes -->
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-2xl text-slate-500 hover:text-academic-navy hover:bg-slate-50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">videocam</span>
+<span class="">Live Classes</span>
+</a>
+<!-- 4. Assignments -->
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-2xl text-slate-500 hover:text-academic-navy hover:bg-slate-50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span class="">Assignments</span>
+</a>
+<!-- 5. Attendance & Grades -->
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-2xl text-slate-500 hover:text-academic-navy hover:bg-slate-50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="">Attendance &amp; Grades</span>
+</a>
+<!-- 6. Schedule (ACTIVE) -->
+<a class="flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-academic-navy text-white font-semibold shadow-md shadow-academic-navy/20 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px] filled-symbol">calendar_month</span>
+<span class="">Schedule</span>
+</a>
+<!-- 7. Resources -->
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-2xl text-slate-500 hover:text-academic-navy hover:bg-slate-50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">folder</span>
+<span class="">Resources</span>
+</a>
+<!-- 8. Settings -->
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-2xl text-slate-500 hover:text-academic-navy hover:bg-slate-50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer Widget: Plan Upgrade -->
+<div class="mt-8 pt-4">
+<div class="bg-academic-navy rounded-2xl p-4 text-white relative shadow-lg shadow-academic-navy/15">
+<p class="text-[11px] text-slate-300 font-medium">Upgrade your plan. <a class="underline font-bold text-white" href="#">Pro plan</a></p>
+<div class="mt-4 flex items-center justify-between">
+<button aria-label="Upgrade CTA" class="w-9 h-9 rounded-full bg-lotus-pink hover:bg-pink-600 transition flex items-center justify-center text-white shadow-md">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<span class="text-xs font-bold tracking-wider text-slate-200">CEFR B2+</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: DashboardBody -->
+<main class="flex-1 p-6 lg:p-8 flex flex-col gap-6 overflow-y-auto">
+<!-- Top Header Row -->
+<header class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2">
+<div>
+<h2 class="text-2xl lg:text-3xl font-extrabold text-academic-navy tracking-tight">Class &amp; Exam Schedule</h2>
+<p class="text-xs lg:text-sm font-semibold text-lotus-pink mt-0.5">October 24th, 2025</p>
+</div>
+<!-- Global Actions & Search Bar -->
+<div class="flex items-center gap-3 sm:gap-4 flex-wrap">
+<!-- Search Input -->
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 text-xs bg-slate-50 border border-slate-200/80 rounded-full focus:outline-none focus:ring-2 focus:ring-academic-navy/20 focus:border-academic-navy text-slate-700 placeholder-slate-400 transition" placeholder="Search classes, exams, tutors..." type="text">
+</div>
+<!-- Add Button -->
+<button aria-label="Add Schedule Entry" class="w-10 h-10 rounded-full bg-academic-navy hover:bg-slate-800 text-white flex items-center justify-center shadow-sm transition">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<!-- Notification Bell with Dot -->
+<button aria-label="View Notifications" class="relative w-10 h-10 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-600 flex items-center justify-center transition">
+<span class="material-symbols-outlined text-[19px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-lotus-pink ring-2 ring-white"></span>
+</button>
+<!-- User Profile -->
+<div class="flex items-center gap-3 pl-2 sm:border-l border-slate-200">
+<div class="text-right">
+<p class="text-xs font-bold text-academic-navy leading-none">Dinesh Silva</p>
+<p class="text-[10px] font-semibold text-slate-400 mt-1">German Intensive • A1–B2</p>
+</div>
+<img alt="Dinesh Silva profile badge" class="w-9 h-9 rounded-full border border-slate-200 object-contain shadow-xs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-cH5MtnUzC6oquubtTCGUmoXwffFxFHcznX2aZO4kVQIDCP8Ur4-sXf4SCOnIWmf9gyDKo4hvoaPhzVbYmQpmrlbgSP0RAr1hcFQOSOCVP1sRcTEDwPTHYOHpzu3FRhDGhYLJRUkilJ-Pt8Fi_oTJTcN0Z5UaEMzE_T2IEpdwVMOX4CrexjhlCszGmePheNyoL2xNEPenYtgNR35CcydpEFkeFwUDl2ABKlmvWm0HyY_ZqndMKIfw">
+</div>
+</div>
+</header>
+<!-- Main Two-Column Layout Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- BEGIN: LeftColumn (Upcoming Sessions Cards) -->
+<section class="xl:col-span-6 flex flex-col gap-4">
+<!-- Section Title with Controls -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-3">
+<h3 class="text-base font-bold text-academic-navy">Upcoming Sessions</h3>
+<div class="flex items-center gap-1 text-slate-400">
+<button aria-label="Previous Page" class="hover:text-academic-navy text-xs"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button aria-label="Next Page" class="hover:text-academic-navy text-xs"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<!-- Pagination Indicator Dots -->
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-academic-navy"></span>
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+</div>
+</div>
+<!-- Cards Stack (Matching the 4 Vibrant Color Cards from SCREEN_2) -->
+<!-- 1. Vibrant Blue Card (Live Zoom Lecture) -->
+<article class="bg-[#2563EB] text-white rounded-3xl p-5 shadow-lg shadow-blue-500/15 relative overflow-hidden">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-[22px]">videocam</span>
+</div>
+<div>
+<h4 class="font-bold text-base leading-snug">Live Zoom: Modul 06 Syntax Drills</h4>
+<p class="text-xs text-blue-100 mt-0.5">09:00 – 10:30 CET • Herr Lukas Weber</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl px-3 py-1.5 text-center shadow-xs shrink-0">
+<span class="block text-xs font-black text-blue-600 uppercase tracking-wide">In 45m</span>
+<span class="block text-[9px] font-bold text-slate-400">Room 01</span>
+</div>
+</div>
+<!-- Timeline Progress Bar -->
+<div class="mt-5 w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
+<div class="bg-white h-full rounded-full w-2/3"></div>
+</div>
+<!-- Action Link -->
+<div class="mt-3 flex justify-end">
+<a class="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-blue-100 transition" href="#">
+<span class="">Join Room</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- 2. Vibrant Violet Card (Phonetics Lab) -->
+<article class="bg-[#9333EA] text-white rounded-3xl p-5 shadow-lg shadow-purple-500/15 relative overflow-hidden">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-[22px]">headphones</span>
+</div>
+<div>
+<h4 class="font-bold text-base leading-snug">Phonetics &amp; Glottal Stop Lab</h4>
+<p class="text-xs text-purple-100 mt-0.5">14:00 – 15:30 CET • Frau Anke Klein</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl px-3 py-1.5 text-center shadow-xs shrink-0">
+<span class="block text-xs font-black text-purple-600">Room 2B</span>
+<span class="block text-[9px] font-bold text-slate-400">Audio Desk</span>
+</div>
+</div>
+<div class="mt-5 w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
+<div class="bg-white h-full rounded-full w-4/5"></div>
+</div>
+<div class="mt-3 flex justify-end">
+<a class="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-purple-100 transition" href="#">
+<span class="">Lab Details</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- 3. Vibrant Amber/Yellow Card (Mock Speaking Exam) -->
+<article class="bg-[#F59E0B] text-slate-900 rounded-3xl p-5 shadow-lg shadow-amber-500/15 relative overflow-hidden">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur-sm flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-900 text-[22px]">verified</span>
+</div>
+<div>
+<h4 class="font-bold text-base leading-snug text-slate-900">CEFR B1 Mock Speaking Trial</h4>
+<p class="text-xs text-amber-950/80 mt-0.5 font-medium">Tomorrow, 10:00 CET • Goethe Examiner</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl px-3 py-1.5 text-center shadow-xs shrink-0">
+<span class="block text-xs font-black text-amber-600">1-on-1</span>
+<span class="block text-[9px] font-bold text-slate-500">Booked</span>
+</div>
+</div>
+<div class="mt-5 w-full bg-black/15 h-1.5 rounded-full overflow-hidden">
+<div class="bg-slate-900 h-full rounded-full w-1/2"></div>
+</div>
+<div class="mt-3 flex justify-end">
+<a class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 hover:text-amber-950 transition" href="#">
+<span class="">Prep Checklist</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- 4. Vibrant Coral / Rose Red Card (Medical Terminology Exam) -->
+<article class="bg-[#EF4444] text-white rounded-3xl p-5 shadow-lg shadow-rose-500/15 relative overflow-hidden">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-[22px]">local_hospital</span>
+</div>
+<div>
+<h4 class="font-bold text-base leading-snug">Medical German Terminology Exam</h4>
+<p class="text-xs text-rose-100 mt-0.5">Friday, Oct 27 • 11:00 CET</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl px-3 py-1.5 text-center shadow-xs shrink-0">
+<span class="block text-xs font-black text-rose-600">Final</span>
+<span class="block text-[9px] font-bold text-slate-400">Weight 35%</span>
+</div>
+</div>
+<div class="mt-5 w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
+<div class="bg-white h-full rounded-full w-3/4"></div>
+</div>
+<div class="mt-3 flex justify-end">
+<a class="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-rose-100 transition" href="#">
+<span class="">Exam Rules</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</article>
+</section>
+<!-- END: LeftColumn -->
+<!-- BEGIN: RightColumn (Metrics + Weekly Timetable Calendar) -->
+<section class="xl:col-span-6 flex flex-col gap-6">
+<!-- Top Sub-Section: Overall Metrics -->
+<div class="flex flex-col gap-3">
+<h3 class="text-base font-bold text-academic-navy px-1">Overall Metrics</h3>
+<div class="bg-slate-50/60 border border-slate-100 rounded-3xl p-4 flex flex-col gap-3">
+<!-- Metric 1: Weekly Hours -->
+<div class="bg-white rounded-2xl p-3.5 flex items-center justify-between border border-slate-100 shadow-xs">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+<div>
+<h5 class="text-xs font-bold text-academic-navy">Total Weekly Hours</h5>
+<p class="text-[11px] text-slate-400 font-medium">14 of 18 hrs scheduled (85% booked)</p>
+</div>
+</div>
+<!-- Donut Percentage -->
+<div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+<svg class="w-11 h-11 -rotate-90" viewBox="0 0 36 36">
+<path class="text-slate-100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.2"></path>
+<path class="text-rose-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="85, 100" stroke-linecap="round" stroke-width="3.2"></path>
+</svg>
+<span class="absolute text-[11px] font-bold text-academic-navy">85%</span>
+</div>
+</div>
+<!-- Metric 2: Attendance Compliance -->
+<div class="bg-white rounded-2xl p-3.5 flex items-center justify-between border border-slate-100 shadow-xs">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div>
+<h5 class="text-xs font-bold text-academic-navy">Attendance Compliance</h5>
+<p class="text-[11px] text-slate-400 font-medium">Goethe exam quota safely met (Min. 80%)</p>
+</div>
+</div>
+<!-- Donut Percentage -->
+<div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+<svg class="w-11 h-11 -rotate-90" viewBox="0 0 36 36">
+<path class="text-slate-100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.2"></path>
+<path class="text-blue-600" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="96, 100" stroke-linecap="round" stroke-width="3.2"></path>
+</svg>
+<span class="absolute text-[11px] font-bold text-academic-navy">96%</span>
+</div>
+</div>
+<!-- Metric 3: Upcoming Deadlines -->
+<div class="bg-white rounded-2xl p-3.5 flex items-center justify-between border border-slate-100 shadow-xs">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">quiz</span>
+</div>
+<div>
+<h5 class="text-xs font-bold text-academic-navy">Upcoming Exam Deadlines</h5>
+<p class="text-[11px] text-slate-400 font-medium">Next modular test in 3 calendar days</p>
+</div>
+</div>
+<!-- Donut Percentage -->
+<div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+<svg class="w-11 h-11 -rotate-90" viewBox="0 0 36 36">
+<path class="text-slate-100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.2"></path>
+<path class="text-purple-600" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="92, 100" stroke-linecap="round" stroke-width="3.2"></path>
+</svg>
+<span class="absolute text-[11px] font-bold text-academic-navy">92%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Sub-Section: Weekly Timetable & Gantt Calendar -->
+<div class="bg-white border border-slate-100 rounded-3xl p-5 shadow-sm flex flex-col gap-4">
+<!-- Calendar Navigation Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+<div class="flex items-center gap-2">
+<h4 class="text-sm font-bold text-academic-navy">Weekly Timetable</h4>
+<div class="flex items-center gap-1 text-slate-400">
+<button aria-label="Previous week" class="hover:text-academic-navy"><span class="material-symbols-outlined text-[16px]">chevron_left</span></button>
+<button aria-label="Next week" class="hover:text-academic-navy"><span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
+</div>
+</div>
+<!-- Time Granularity Tabs -->
+<div class="flex items-center gap-4 text-xs font-semibold">
+<button class="text-academic-navy pb-1 border-b-2 border-academic-navy">This week</button>
+<button class="text-slate-400 hover:text-slate-600 pb-1">Next week</button>
+<button class="text-slate-400 hover:text-slate-600 pb-1">This Month</button>
+<button class="text-slate-400 hover:text-slate-600 pb-1">Exam Sprints</button>
+</div>
+</div>
+<!-- Calendar Schedule Graphic (Day Columns & Vibrant Multi-Span Bars) -->
+<div class="relative pt-2 pb-6 px-1">
+<!-- Weekday Column Headers -->
+<div class="grid grid-cols-6 text-center text-xs font-bold text-slate-400 mb-6">
+<div class="">M</div>
+<div class="">T</div>
+<div class="">W</div>
+<div class="">Th</div>
+<div class="">Fr</div>
+<div class="">Sa</div>
+</div>
+<!-- Background Vertical Grid Lines -->
+<div class="absolute inset-0 top-9 grid grid-cols-6 pointer-events-none px-4">
+<div class="border-r border-slate-100 h-full"></div>
+<div class="border-r border-slate-100 h-full"></div>
+<div class="border-r border-slate-100 h-full"></div>
+<div class="border-r border-slate-100 h-full"></div>
+<div class="border-r border-slate-100 h-full"></div>
+<div class="h-full"></div>
+</div>
+<!-- Timeline Schedule Event Bars -->
+<div class="space-y-4 relative z-10 pt-1">
+<!-- Event 1: Emerald Green (Modul 06 Syntax) -->
+<div class="flex items-center">
+<div class="w-1/12"></div>
+<div class="w-6/12 bg-emerald-500 h-2.5 rounded-full relative group cursor-pointer shadow-xs">
+<span class="sr-only">Modul 06 Mon-Wed</span>
+</div>
+</div>
+<!-- Event 2: Golden Amber (Clinical Prep) with Tooltip Pill -->
+<div class="relative flex items-center">
+<div class="w-2/12"></div>
+<div class="w-9/12 bg-amber-400 h-2.5 rounded-full relative flex items-center">
+<!-- Floating Highlighted Tooltip Pill (matching reference SCREEN_2 style) -->
+<div class="absolute left-1/4 -top-6 -translate-y-1/2 bg-white px-3.5 py-1.5 rounded-full border border-slate-200/90 shadow-lg text-[10px] font-bold text-academic-navy whitespace-nowrap flex items-center gap-1.5 z-20">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="">Modul 06 – 100% Present</span>
+</div>
+</div>
+</div>
+<!-- Event 3: Violet Bar (Phonetics) -->
+<div class="flex items-center">
+<div class="w-7/12"></div>
+<div class="w-3/12 bg-purple-500 h-2.5 rounded-full relative flex items-center">
+<span class="absolute right-0.5 w-1.5 h-1.5 rounded-full bg-white"></span>
+</div>
+</div>
+<!-- Event 4: Light Sky Blue (Tutor Session) -->
+<div class="flex items-center">
+<div class="w-8/12"></div>
+<div class="w-2/12 bg-blue-400 h-2.5 rounded-full"></div>
+</div>
+<!-- Event 5: Coral Red (Exam Prep Review) -->
+<div class="flex items-center">
+<div class="w-5/12"></div>
+<div class="w-5/12 bg-rose-500 h-2.5 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Timetable Footer Legend & Action -->
+<div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+<div class="flex items-center gap-2 text-slate-500">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="">Weekly Goal: 100% Attended</span>
+</div>
+<a class="text-lotus-pink hover:text-pink-700 font-bold inline-flex items-center gap-1 transition" href="#">
+<span class="">Download Monthly ICS</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- END: RightColumn -->
+</div>
+</main>
+<!-- END: DashboardBody -->
+</div>
+<!-- END: MainDashboardCanvas -->
+
+
+</body></html>

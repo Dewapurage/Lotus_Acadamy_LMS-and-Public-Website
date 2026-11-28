@@ -1,0 +1,3 @@
+# 0002. Supabase Hybrid Persistence and Security Architecture
+
+We established a hybrid integration model between the Spring Boot microservices backend and Supabase. Relational domain entities are accessed directly via Spring Data JPA over standard PostgreSQL JDBC connection pools with Flyway migrations segregated into isolated schemas (`identity_schema`, `curriculum_schema`, `academic_schema`, `cms_schema`). Stateless authentication is delegated to Spring Security Resource Server validating inbound JWTs against the Supabase JWKS endpoint (`SUPABASE_JWKS_URL`), while learning materials and diploma assets leverage Supabase Storage Buckets via authenticated REST adapters.
