@@ -5,7 +5,7 @@
   "outputDirectory": "angular-frontend/dist/angular-frontend/browser",
   "functions": {
     "api/index.ts": {
-      "includeFiles": "{data/**,types/**,server.ts}"
+      "includeFiles": "{data/**,types/**,server.ts,pgDb.ts}"
     }
   },
   "rewrites": [

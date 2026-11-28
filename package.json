@@ -8,8 +8,8 @@
     "server": "node node_modules/tsx/dist/cli.mjs server.ts",
     "dev:angular": "cmd /c \"for %I in (.) do cd /d %~sI && node angular-frontend/node_modules/@angular/cli/bin/ng.js serve --project=angular-frontend --port=4200\"",
     "start:angular": "cmd /c \"for %I in (.) do cd /d %~sI && node angular-frontend/node_modules/@angular/cli/bin/ng.js serve --project=angular-frontend --port=4200\"",
-    "build:angular": "cmd /c \"for %I in (.) do cd /d %~sI && node angular-frontend/node_modules/@angular/cli/bin/ng.js build --project=angular-frontend\"",
-    "build:vercel": "node scripts/generate-runtime-env.mjs && npm run build:angular",
+    "build:angular": "node scripts/build-angular.mjs",
+    "build:vercel": "node scripts/generate-runtime-env.mjs && node scripts/build-angular.mjs",
     "lint": "node node_modules/typescript/bin/tsc --noEmit",
     "test": "node node_modules/tsx/dist/cli.mjs --test tests/**/*.test.ts"
   },
