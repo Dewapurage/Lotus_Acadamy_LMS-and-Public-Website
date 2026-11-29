@@ -1660,6 +1660,7 @@ function getMailConfig() {
     resendApiKey,
     resendFrom,
     smtpConfigured,
+    smtpFrom,
     host: smtpHost,
     port: smtpPort,
     secure: smtpSecure,
@@ -1895,7 +1896,7 @@ async function sendTransactionalEmail(params: {
           auth: { user: mail.user, pass: mail.pass },
         });
         await transporter.sendMail({
-          from: mail.from,
+          from: mail.smtpFrom,
           to: params.toEmail,
           subject: params.subject,
           text: params.bodyText,
